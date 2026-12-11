@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VK Tours &amp; Travels | All India Service | Coming Soon</title>
-  <meta name="description" content="VK Tours & Travels: all-India road travel by bus, traveller and cab. Our new website is coming soon.">
-  <meta name="theme-color" content="#0A2540">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VK Tours &amp; Travels | Tempo Traveller, Bus &amp; Cab on Rent | All India Permit</title>
+  <meta name="description" content="VK Tours & Travels, Noida: Tempo Traveller, bus and cab hire with All India Permit. Seasonal tour packages to Manali, Rajasthan, Kashmir, Kerala, Kedarnath and more.">
+  <meta name="theme-color" content="#F7FAFD" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1B2E" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VK Tours & Travels | Coming Soon">
-  <meta property="og:description" content="All-India road travel by bus, traveller and cab. Our new website is on its way.">
-  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:title" content="VK Tours & Travels | Bus · Traveller · Cab">
+  <meta property="og:description" content="All India Permit road trips from Noida & Delhi NCR. Seasonal packages, clean vehicles, experienced drivers.">
+  <meta property="og:image" content="https://vktourstravel.com/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -19,286 +20,290 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 
-  <style>
-    :root {
-      --navy: #0A2540;
-      --navy-2: #0E2E4F;
-      --blue: #1B7FC4;
-      --sky: #8FD3FF;
-      --orange: #E8721C;
-      --orange-light: #FF9A3D;
-      --mist: #EAF4FB;
-      --display: "Rozha One", Georgia, serif;
-      --text: "Jost", Arial, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      font-family: var(--text);
-      background: var(--navy);
-      color: #fff;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    .page {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      isolation: isolate;
-    }
-
-    /* India route map, right side */
-    .map {
-      position: absolute;
-      z-index: -1;
-      right: -4vw;
-      top: 50%;
-      transform: translateY(-50%);
-      height: min(118vh, 1100px);
-      width: auto;
-      opacity: .9;
-      pointer-events: none;
-      user-select: none;
-      -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 95%);
-              mask-image: linear-gradient(to left, #000 55%, transparent 95%);
-    }
-
-    header, main, footer {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding-inline: clamp(20px, 5vw, 56px);
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-top: clamp(22px, 4vh, 40px);
-    }
-    header img { width: 64px; height: auto; display: block; }
-    .wordmark {
-      font-family: var(--display);
-      font-size: 19px;
-      letter-spacing: .14em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-    .wordmark small {
-      display: block;
-      margin-top: 6px;
-      font-family: var(--text);
-      font-weight: 500;
-      font-size: 10.5px;
-      letter-spacing: .32em;
-      color: var(--sky);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-block: clamp(36px, 7vh, 72px);
-    }
-    .content { max-width: 600px; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 22px;
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      color: var(--orange-light);
-    }
-    .eyebrow::before {
-      content: "";
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: var(--orange-light);
-      box-shadow: 0 0 0 0 rgba(255,154,61,.6);
-      animation: ping 2.2s ease-out infinite;
-    }
-    @keyframes ping {
-      0%   { box-shadow: 0 0 0 0 rgba(255,154,61,.55); }
-      80%, 100% { box-shadow: 0 0 0 12px rgba(255,154,61,0); }
-    }
-
-    h1 {
-      margin: 0;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(54px, 9vw, 104px);
-      line-height: .95;
-      letter-spacing: .03em;
-      text-transform: uppercase;
-    }
-    h1 span { color: var(--sky); }
-
-    .lead {
-      margin: 26px 0 0;
-      font-size: clamp(17px, 1.6vw, 20px);
-      line-height: 1.55;
-      color: rgba(255,255,255,.86);
-      max-width: 34ch;
-    }
-
-    .services {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      margin: 30px 0 0;
-    }
-    .services li {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 16px;
-      border: 1px solid rgba(143,211,255,.32);
-      border-radius: 999px;
-      background: rgba(143,211,255,.07);
-      font-weight: 500;
-      font-size: 13px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--sky);
-    }
-    .services svg { width: 18px; height: 18px; flex: none; }
-
-    /* Van driving along the dotted route */
-    .journey {
-      position: relative;
-      margin-top: clamp(40px, 7vh, 64px);
-      height: 128px;
-      max-width: 620px;
-    }
-    .road {
-      position: absolute;
-      left: 14px; right: 14px; bottom: 16px;
-      border-top: 3px dotted var(--orange);
-      opacity: .9;
-    }
-    .pin {
-      position: absolute;
-      bottom: 10px;
-      width: 22px; height: 30px;
-    }
-    .pin.start { left: 0; }
-    .pin.end { right: 0; }
-    .van {
-      position: absolute;
-      bottom: 14px;
-      left: 20px;
-      width: 186px;
-      height: auto;
-      animation: drive 9s cubic-bezier(.45,.05,.4,1) infinite;
-    }
-    .van img { width: 100%; height: auto; display: block; animation: bump .5s ease-in-out infinite alternate; }
-    @keyframes drive {
-      0%   { left: 18px; opacity: 0; }
-      6%   { opacity: 1; }
-      78%  { left: calc(100% - 214px); opacity: 1; }
-      90%, 100% { left: calc(100% - 214px); opacity: 0; }
-    }
-    @keyframes bump { from { transform: translateY(0); } to { transform: translateY(-2px); } }
-
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px 24px;
-      padding-bottom: clamp(20px, 4vh, 34px);
-      font-size: 13px;
-      letter-spacing: .08em;
-      color: rgba(255,255,255,.6);
-    }
-    footer strong { color: rgba(255,255,255,.85); font-weight: 500; }
-
-    @media (max-width: 860px) {
-      .map {
-        right: 50%;
-        top: auto;
-        bottom: -8vh;
-        transform: translateX(50%);
-        height: 82vh;
-        opacity: .32;
-        -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 92%);
-                mask-image: linear-gradient(to top, #000 40%, transparent 92%);
-      }
-    }
-    @media (max-width: 480px) {
-      header img { width: 52px; }
-      .wordmark { font-size: 16px; }
-      .services li { font-size: 12px; padding: 9px 13px; }
-      .van { width: 150px; }
-      .journey { height: 108px; }
-      @keyframes drive {
-        0%   { left: 14px; opacity: 0; }
-        6%   { opacity: 1; }
-        78%  { left: calc(100% - 172px); opacity: 1; }
-        90%, 100% { left: calc(100% - 172px); opacity: 0; }
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .van, .van img, .eyebrow::before { animation: none; }
-      .van { left: 34%; }
-    }
-  </style>
+  <script>
+    // set theme before paint to avoid a flash
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('vk-theme'); } catch (e) {}
+      if (!t) t = 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
-  <div class="page">
-    <img class="map" src="assets/india-map-dark.webp" alt="" width="1000" height="1100" aria-hidden="true">
 
-    <header>
-      <img src="assets/monogram-light.webp" alt="VK" width="360" height="247">
-      <div class="wordmark">VK Tours &amp; Travels<small>All India Service</small></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="VK Tours & Travels home">
+      <img class="brand__mark brand__mark--light" src="assets/brand/monogram.png" alt="" width="48" height="33">
+      <img class="brand__mark brand__mark--dark" src="assets/monogram-light.webp" alt="" width="48" height="33">
+      <span class="brand__text">
+        <span class="brand__name" data-c="site.brandName">VK Tours &amp; Travels</span>
+        <span class="brand__sub" data-c="site.permitLine">All India Permit</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#fleet">Fleet</a>
+      <a href="#inside">Inside the ride</a>
+      <a href="#packages">Packages</a>
+      <a href="#why">Why VK</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm nav__call" data-href="tel" href="tel:+918377991165">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span data-c="site.phone">+91 83779 91165</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__sky" aria-hidden="true">
+    <div class="sun" data-speed="0.12"></div>
+    <svg class="cloud cloud--1" data-speed="0.22" data-mouse="12" viewBox="0 0 200 60"><path d="M30 52h140a22 22 0 0 0 0-44 30 30 0 0 0-55-6A26 26 0 0 0 64 20 18 18 0 0 0 30 52z"/></svg>
+    <svg class="cloud cloud--2" data-speed="0.32" data-mouse="20" viewBox="0 0 200 60"><path d="M30 52h140a22 22 0 0 0 0-44 30 30 0 0 0-55-6A26 26 0 0 0 64 20 18 18 0 0 0 30 52z"/></svg>
+    <svg class="cloud cloud--3" data-speed="0.18" data-mouse="8" viewBox="0 0 200 60"><path d="M30 52h140a22 22 0 0 0 0-44 30 30 0 0 0-55-6A26 26 0 0 0 64 20 18 18 0 0 0 30 52z"/></svg>
+
+    <svg class="range range--far" data-speed="0.28" data-mouse="6" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 230 L120 150 L210 200 L330 90 L450 190 L560 120 L680 210 L800 70 L930 180 L1040 110 L1170 200 L1290 100 L1440 170 V320 H0Z"/></svg>
+    <svg class="range range--mid" data-speed="0.18" data-mouse="12" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 250 L160 170 L290 240 L420 150 L560 245 L700 180 L860 250 L1000 160 L1150 240 L1300 175 L1440 230 V320 H0Z"/></svg>
+    <svg class="range range--near" data-speed="0.08" data-mouse="18" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 270 C200 220 360 290 560 250 C760 210 900 280 1100 250 C1260 226 1360 260 1440 248 V320 H0Z"/></svg>
+  </div>
+
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="eyebrow reveal-load" data-c="hero.eyebrow">All India Permit · Bus · Traveller · Cab</p>
+      <h1 class="hero__title">
+        <span class="line"><span class="line__in" data-c="hero.titleLine1">Every road in India,</span></span>
+        <span class="line"><span class="line__in" data-c="hero.titleLine2">one trusted ride to</span></span>
+        <span class="line"><span class="line__in rotator" id="rotator" aria-live="polite"><span class="rotator__word">Manali</span></span></span>
+      </h1>
+      <p class="hero__lead reveal-load" data-c="hero.subtitle">Clean tempo travellers, buses and cabs with experienced drivers. Family trips, pilgrimages, weddings and office outings from Noida &amp; Delhi NCR to anywhere in India.</p>
+      <div class="hero__cta reveal-load">
+        <a class="btn btn--primary" href="#contact"><span data-c="hero.primaryButton">Plan my trip</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="#packages" data-c="hero.secondaryButton">See seasonal packages</a>
+      </div>
+      <ul class="hero__badges reveal-load" id="heroBadges"></ul>
+    </div>
+
+    <div class="hero__stage" aria-hidden="true">
+      <div class="route-pin route-pin--a"><svg viewBox="0 0 22 30"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 30 11 30s11-11.1 11-19.2C22 4.8 17.1 0 11 0z"/><circle cx="11" cy="10.8" r="4.2"/></svg></div>
+      <div class="route-pin route-pin--b"><svg viewBox="0 0 22 30"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 30 11 30s11-11.1 11-19.2C22 4.8 17.1 0 11 0z"/><circle cx="11" cy="10.8" r="4.2"/></svg></div>
+      <div class="bus" id="heroBus">
+        <div class="bus__lines"><i></i><i></i><i></i></div>
+        <img class="bus__img" data-c-src="hero.image" src="assets/traveller.webp" alt="" width="839" height="428">
+        <div class="bus__shadow"></div>
+      </div>
+      <div class="road"><div class="road__dash"></div></div>
+    </div>
+  </div>
+
+  <!-- quick quote bar -->
+  <div class="container">
+    <form class="quick card reveal" id="quickForm" autocomplete="on">
+      <label class="field">
+        <span>Pickup city</span>
+        <input name="from" placeholder="Noida, Delhi…" required>
+      </label>
+      <label class="field">
+        <span>Destination</span>
+        <input name="to" placeholder="Manali, Jaipur…" required>
+      </label>
+      <label class="field">
+        <span>Travel date</span>
+        <input name="date" type="date" required>
+      </label>
+      <label class="field">
+        <span>Travellers</span>
+        <input name="pax" type="number" min="1" max="60" value="12" required>
+      </label>
+      <button class="btn btn--accent" type="submit">Get quote
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 2. FLEET ============ -->
+<section class="section" id="fleet">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow" data-c="fleet.eyebrow">Our fleet</p>
+      <h2 class="h2" data-c="fleet.title">The right ride for every group</h2>
+      <p class="lead" data-c="fleet.subtitle"></p>
+    </header>
+    <div class="fleet" id="fleetList"></div>
+  </div>
+</section>
+
+<!-- ============ 3. INSIDE THE RIDE (door + video) ============ -->
+<section class="section section--tint" id="inside">
+  <div class="container inside">
+    <header class="section__head section__head--left reveal">
+      <p class="eyebrow" data-c="video.eyebrow">Step inside</p>
+      <h2 class="h2" data-c="video.title">Take a seat before you book</h2>
+      <p class="lead" data-c="video.text"></p>
+      <button class="btn btn--primary" id="doorBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span data-c="video.buttonLabel">Open the door</span>
+      </button>
+      <p class="hint">Scroll here and the door opens by itself.</p>
     </header>
 
-    <main>
-      <div class="content">
-        <p class="eyebrow">Website on its way</p>
-        <h1>Coming <span>soon</span></h1>
-        <p class="lead">Every road in India, one trusted ride. Our new website is being built so you can book buses, travellers and cabs across India in a few taps.</p>
-
-        <ul class="services" aria-label="Services">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M8 4v7M16 4v7"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg>
-            Bus
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V8a2 2 0 0 1 2-2h11l5 5v5h-2"/><path d="M2 16h3M10 16h4M15 6v5h5"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>
-            Traveller
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M5 17v2M19 17v2"/><circle cx="7.5" cy="14" r=".8" fill="currentColor"/><circle cx="16.5" cy="14" r=".8" fill="currentColor"/></svg>
-            Cab
-          </li>
-        </ul>
-
-        <div class="journey" aria-hidden="true">
-          <div class="road"></div>
-          <svg class="pin start" viewBox="0 0 22 30"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 30 11 30s11-11.1 11-19.2C22 4.8 17.1 0 11 0z" fill="#E8721C"/><circle cx="11" cy="10.8" r="4.2" fill="#0A2540"/></svg>
-          <div class="van"><img src="assets/van.webp" alt="" width="826" height="426"></div>
-          <svg class="pin end" viewBox="0 0 22 30"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 30 11 30s11-11.1 11-19.2C22 4.8 17.1 0 11 0z" fill="#1B7FC4"/><circle cx="11" cy="10.8" r="4.2" fill="#0A2540"/></svg>
+    <div class="coach reveal" id="coach">
+      <div class="coach__body">
+        <div class="coach__roof"></div>
+        <div class="coach__windows"><i></i><i></i><i></i><i></i></div>
+        <div class="coach__stripe"></div>
+        <div class="coach__logo"><img src="assets/brand/monogram.png" alt=""></div>
+        <div class="coach__doorway">
+          <div class="coach__inside"></div>
+          <div class="coach__door"><span class="coach__handle"></span><span class="coach__doorwin"></span></div>
         </div>
+        <div class="coach__wheel coach__wheel--a"></div>
+        <div class="coach__wheel coach__wheel--b"></div>
       </div>
-    </main>
-
-    <footer>
-      <span><strong>VK Tours &amp; Travels</strong> &middot; Bus &middot; Traveller &middot; Cab</span>
-      <span>&copy; <span id="y">2026</span> VK Tours &amp; Travels</span>
-    </footer>
+      <div class="coach__screen" id="coachScreen">
+        <div class="coach__media" id="coachMedia"></div>
+        <button class="coach__close" id="coachClose" type="button" aria-label="Close video">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</section>
+
+<!-- ============ 4. SEASONAL PACKAGES ============ -->
+<section class="section" id="packages">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow" data-c="packages.eyebrow">Seasonal packages</p>
+      <h2 class="h2" data-c="packages.title">Where to go, season by season</h2>
+      <p class="lead" data-c="packages.subtitle"></p>
+    </header>
+    <div class="seasons reveal" role="tablist" id="seasonTabs"></div>
+    <div class="pkgs" id="pkgList" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ============ 5. WHY VK ============ -->
+<section class="section section--band" id="why">
+  <div class="band__bg" data-speed="-0.12" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow" data-c="why.eyebrow">Why VK</p>
+      <h2 class="h2" data-c="why.title">Booked once, remembered for the ride</h2>
+    </header>
+    <div class="why" id="whyList"></div>
+    <div class="stats reveal" id="statList"></div>
+  </div>
+</section>
+
+<!-- ============ 6. CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container contact">
+    <div class="contact__form card reveal">
+      <p class="eyebrow" data-c="contact.eyebrow">Plan your trip</p>
+      <h2 class="h2" data-c="contact.title">Tell us where you're headed</h2>
+      <p class="lead" data-c="contact.subtitle"></p>
+
+      <form id="enquiry" class="form" novalidate>
+        <div class="form__row">
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Mobile number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" required></label>
+        </div>
+        <div class="form__row">
+          <label class="field"><span>Pickup city</span><input name="from" placeholder="e.g. Noida"></label>
+          <label class="field"><span>Destination / package</span>
+            <input name="to" list="pkgOptions" placeholder="e.g. Manali" required>
+            <datalist id="pkgOptions"></datalist>
+          </label>
+        </div>
+        <div class="form__row form__row--3">
+          <label class="field"><span>Travel date</span><input name="date" type="date"></label>
+          <label class="field"><span>Travellers</span><input name="pax" type="number" min="1" max="60" value="12"></label>
+          <label class="field"><span>Vehicle</span>
+            <select name="vehicle" id="vehicleSelect"><option value="">Not sure</option></select>
+          </label>
+        </div>
+        <label class="field"><span>Anything else?</span><textarea name="message" rows="3" placeholder="Return date, hotel needs, pickup time…"></textarea></label>
+        <button class="btn btn--accent btn--block" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6a7 7 0 0 0 3 2.8c.2.1.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.3 1.6-1.5 2-1.2.3-2.9 0-5-1.6-2-1.5-3.2-3.6-3.4-4.6-.2-1.1.1-2 .4-2.8z"/></svg>
+          <span data-c="contact.submitLabel">Get my quote on WhatsApp</span>
+        </button>
+        <p class="form__note" id="formNote" role="status"></p>
+      </form>
+    </div>
+
+    <aside class="contact__info reveal">
+      <a class="info" id="infoPhone" href="tel:+918377991165">
+        <span class="info__icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span><small>Call or WhatsApp</small><strong data-c="site.phone">+91 83779 91165</strong></span>
+      </a>
+      <a class="info" id="infoEmail" href="mailto:ayushkansal76@gmail.com">
+        <span class="info__icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+        <span><small>Email</small><strong data-c="site.email">ayushkansal76@gmail.com</strong></span>
+      </a>
+      <a class="info" id="infoInsta" href="https://www.instagram.com/vktourandtravel/" target="_blank" rel="noopener">
+        <span class="info__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7"/></svg></span>
+        <span><small>Instagram</small><strong data-c="site.instagramHandle">@vktourandtravel</strong></span>
+      </a>
+      <div class="info">
+        <span class="info__icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span><small>Office</small><strong data-c="site.address">Sai Enclave, Gejha Road, Bhangel, Noida 201304</strong></span>
+      </div>
+      <div class="map">
+        <iframe id="mapFrame" title="Office location on map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Sai%20Enclave%2C%20Gejha%20Road%2C%20Bhangel%2C%20Noida%20201304&z=15&output=embed"></iframe>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <img src="assets/monogram-light.webp" alt="" width="64" height="44">
+      <div>
+        <strong data-c="site.brandName">VK Tours &amp; Travels</strong>
+        <em data-c="site.tagline">Your road across India.</em>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#fleet">Fleet</a><a href="#packages">Packages</a><a href="#why">Why VK</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="footer__route" aria-hidden="true"><i class="a"></i><span></span><i class="b"></i></div>
+    <p class="footer__copy"><span>&copy; <span id="year">2026</span> <span data-c="site.legalName">Vibhav Kansal Tour and Travels</span>. All rights reserved.</span>
+      <span class="footer__credit">Destination photos via Unsplash</span></p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/918377991165" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6a7 7 0 0 0 3 2.8c.2.1.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.3 1.6-1.5 2-1.2.3-2.9 0-5-1.6-2-1.5-3.2-3.6-3.4-4.6-.2-1.1.1-2 .4-2.8z"/></svg>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

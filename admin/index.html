@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · VK Tours &amp; Travels</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A2540; --blue: #1B7FC4; --orange: #E8721C; --mist: #EAF4FB;
+    --bg: #F4F8FC; --surface: #fff; --line: rgba(10,37,64,.1); --line2: rgba(10,37,64,.18);
+    --muted: #55697F; --danger: #C43D3D; --ok: #1E8A55;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Jost", system-ui, sans-serif; font-size: 15.5px; color: var(--navy); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  a { color: var(--blue); }
+  h1, h2 { font-family: "Rozha One", Georgia, serif; font-weight: 400; margin: 0; }
+  .hidden { display: none !important; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); cursor: pointer; font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--navy); }
+  .btn:hover { border-color: var(--navy); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn--primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn--primary:hover { background: #12365D; }
+  .btn--accent { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .btn--sm { height: 34px; padding: 0 12px; font-size: 14px; }
+  .btn--icon { width: 34px; height: 34px; padding: 0; }
+  .btn--danger { color: var(--danger); }
+  .btn--danger:hover { border-color: var(--danger); }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* login */
+  .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .login__card { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 32px; box-shadow: 0 30px 60px -30px rgba(10,37,64,.35); }
+  .login__brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .login__brand img { width: 44px; }
+  .login__brand small { display: block; letter-spacing: .26em; font-size: 11px; color: var(--blue); text-transform: uppercase; }
+  .login h1 { font-size: 26px; }
+  .login p { color: var(--muted); margin: 6px 0 20px; }
+  .lbl { display: block; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 14px 0 6px; }
+  .inp { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 12px; background: #fff; }
+  textarea.inp { height: auto; min-height: 84px; padding: 10px 12px; resize: vertical; line-height: 1.5; }
+  .inp:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,127,196,.14); }
+  .chk { display: flex; align-items: center; gap: 8px; margin: 14px 0 18px; color: var(--muted); font-size: 14.5px; }
+  .err { color: var(--danger); font-size: 14px; min-height: 1.3em; margin: 10px 0 0; }
+  details.help { margin-top: 18px; border-top: 1px dashed var(--line2); padding-top: 14px; color: var(--muted); font-size: 14.5px; }
+  details.help summary { cursor: pointer; color: var(--navy); font-weight: 500; }
+  details.help ol { padding-left: 18px; margin: 10px 0 0; line-height: 1.6; }
+  code { background: var(--mist); padding: 1px 6px; border-radius: 6px; font-size: 13.5px; }
+
+  /* app */
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .top__brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .top__brand img { width: 36px; }
+  .top__brand strong { font-family: "Rozha One", serif; font-weight: 400; font-size: 17px; letter-spacing: .05em; }
+  .top__brand span { display: block; font-size: 12px; color: var(--muted); }
+  .status { font-size: 13.5px; color: var(--muted); }
+  .status.dirty { color: var(--orange); font-weight: 500; }
+  .status.ok { color: var(--ok); font-weight: 500; }
+
+  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; max-width: 1180px; margin: 0 auto; padding: 24px 20px 120px; }
+  .side { position: sticky; top: 86px; align-self: start; display: grid; gap: 4px; }
+  .side button { text-align: left; padding: 11px 14px; border-radius: 12px; border: 0; background: transparent; cursor: pointer; font-weight: 500; color: var(--muted); }
+  .side button:hover { background: #fff; color: var(--navy); }
+  .side button.on { background: var(--navy); color: #fff; }
+  .side .note { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--mist); color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .panel > h2 { font-size: 26px; margin-bottom: 4px; }
+  .panel > .sub { color: var(--muted); margin: 0 0 18px; }
+
+  .f { margin-bottom: 16px; }
+  .f > .lbl { margin-top: 0; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  fieldset { border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 4px; margin: 0 0 16px; }
+  legend { padding: 0 8px; font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+
+  .list { display: grid; gap: 8px; margin-bottom: 8px; }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .row .inp { flex: 1; }
+  .item { border: 1px solid var(--line); border-radius: 16px; background: #FBFDFF; margin-bottom: 10px; overflow: hidden; }
+  .item__head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; user-select: none; }
+  .item__head strong { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item__head .chev { transition: transform .2s; }
+  .item.open .item__head .chev { transform: rotate(90deg); }
+  .item__body { display: none; padding: 6px 14px 6px; border-top: 1px solid var(--line); background: #fff; }
+  .item.open .item__body { display: block; }
+  .item__thumb { width: 44px; height: 32px; border-radius: 8px; object-fit: cover; background: var(--mist); flex: none; }
+
+  .img { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .img__prev { width: 132px; aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--line); background: var(--mist) center / contain no-repeat; display: grid; place-items: center; color: var(--muted); font-size: 12px; overflow: hidden; }
+  .img__prev img, .img__prev video { width: 100%; height: 100%; object-fit: cover; }
+  .img__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .progress { font-size: 13px; color: var(--blue); }
+
+  .savebar { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%); z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 999px; background: var(--navy); color: #fff; box-shadow: 0 20px 40px -16px rgba(10,37,64,.6); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .savebar.show { transform: translate(-50%, 0); }
+  .savebar .btn { border-color: transparent; }
+
+  .toast { position: fixed; right: 18px; top: 76px; z-index: 30; max-width: 360px; padding: 12px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(10,37,64,.4); opacity: 0; transform: translateY(-8px); transition: .3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: none; }
+  .toast.ok { border-left: 4px solid var(--ok); }
+  .toast.bad { border-left: 4px solid var(--danger); }
+
+  @media (max-width: 820px) {
+    .app { grid-template-columns: 1fr; padding-top: 12px; }
+    .side { position: static; display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+    .side button { flex: none; background: #fff; border: 1px solid var(--line); }
+    .side .note { display: none; }
+    .panel { padding: 18px; }
+    .img { grid-template-columns: 1fr; }
+    .img__prev { width: 100%; max-width: 260px; }
+    .top .status { display: none; }
+    .top .btn span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="loginView">
+  <div class="login__card">
+    <div class="login__brand">
+      <img src="../assets/brand/monogram.png" alt="">
+      <div><h1>Website admin</h1><small>VK Tours &amp; Travels</small></div>
+    </div>
+    <p>Sign in with your GitHub access token to edit text, prices, packages, images and videos.</p>
+    <form id="loginForm">
+      <label class="lbl" for="token">GitHub access token</label>
+      <input class="inp" id="token" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
+      <label class="chk"><input type="checkbox" id="remember"> Keep me signed in on this device</label>
+      <details class="help" id="advanced">
+        <summary>Repository settings</summary>
+        <label class="lbl" for="repo">Repository</label>
+        <input class="inp" id="repo" value="heyansul/vktravels">
+        <label class="lbl" for="branch">Branch</label>
+        <input class="inp" id="branch" value="main">
+      </details>
+      <p class="err" id="loginErr"></p>
+      <button class="btn btn--primary" style="width:100%;margin-top:8px" type="submit" id="loginBtn">Sign in</button>
+    </form>
+    <details class="help">
+      <summary>How do I get a token?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens → Generate new token</a>.</li>
+        <li>Repository access: <em>Only select repositories</em> → <code>vktravels</code>.</li>
+        <li>Permissions → Repository → <code>Contents</code>: <em>Read and write</em>.</li>
+        <li>Generate, copy the token and paste it here. Keep it private — anyone with it can edit the site.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="top__brand"><img src="../assets/brand/monogram.png" alt=""><div><strong>VK ADMIN</strong><span id="repoLabel"></span></div></div>
+    <span class="status" id="status">All changes saved</span>
+    <a class="btn btn--sm" href="../" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span>View site</span></a>
+    <button class="btn btn--sm" id="logoutBtn"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
+  </header>
+  <div class="app">
+    <nav class="side" id="side"></nav>
+    <main class="panel" id="panel"></main>
+  </div>
+  <div class="savebar" id="savebar">
+    <span id="saveMsg">You have unsaved changes</span>
+    <button class="btn btn--sm" id="discardBtn" style="background:transparent;color:#fff">Discard</button>
+    <button class="btn btn--sm btn--accent" id="saveBtn">Save &amp; publish</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var FILE = 'content.json';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var S = { token: '', repo: '', branch: 'main', sha: null, data: null, saved: '', section: 'site' };
+
+  var SECTIONS = [
+    ['site', 'Business details', 'Name, phone, WhatsApp, email, address and Instagram used across the site.'],
+    ['hero', 'Top banner', 'The first thing visitors see: headline, rotating destinations, intro text and the main vehicle photo.'],
+    ['fleet', 'Fleet', 'Your vehicles. Leave an image empty to show a drawing instead of a photo.'],
+    ['video', 'Inside the ride (video)', 'The bus-door section. Upload an MP4 or paste a YouTube link.'],
+    ['packages', 'Seasonal packages', 'Seasons and their packages, prices and photos. The current season is picked automatically.'],
+    ['why', 'Why VK', 'Reasons to book and the numbers strip.'],
+    ['contact', 'Enquiry form', 'Heading and button text above the enquiry form.']
+  ];
+  var LABELS = {
+    brandName: 'Brand name', legalName: 'Copyright name (footer)', tagline: 'Tagline', permitLine: 'Line under the logo',
+    phone: 'Phone number (as shown)', whatsappNumber: 'WhatsApp number', email: 'Email', instagramHandle: 'Instagram handle',
+    instagramUrl: 'Instagram link', address: 'Office address', mapQuery: 'Map search address', formEmailEndpoint: 'Email form endpoint (optional)',
+    eyebrow: 'Small heading', titleLine1: 'Headline – line 1', titleLine2: 'Headline – line 2', rotatingWords: 'Rotating destinations',
+    subtitle: 'Intro text', image: 'Image', primaryButton: 'Main button text', secondaryButton: 'Second button text', badges: 'Trust points',
+    title: 'Title', items: 'Items', name: 'Name', seats: 'Seats', description: 'Description', features: 'Features',
+    text: 'Text', buttonLabel: 'Button text', videoUrl: 'Video', poster: 'Cover image (shown before the video plays)',
+    currency: 'Currency symbol', priceNote: 'Text after price', seasons: 'Seasons', id: 'Season key', months: 'Months',
+    packages: 'Packages', region: 'Region / route', duration: 'Duration', price: 'Price (starting from)', highlights: 'Highlights',
+    stats: 'Numbers strip', value: 'Number', suffix: 'After the number', label: 'Label', submitLabel: 'Button text'
+  };
+  var HINTS = {
+    whatsappNumber: 'Digits only with country code, e.g. 918377991165. Enquiries open WhatsApp to this number.',
+    formEmailEndpoint: 'Leave empty to use WhatsApp only. To also get enquiries by email, paste e.g. https://formsubmit.co/ajax/your@email.com (confirm the first email FormSubmit sends you).',
+    mapQuery: 'What Google Maps should search for the office pin.',
+    id: 'Keep as winter, summer, monsoon or festive – it decides the icon and which season shows first.',
+    months: 'e.g. Dec – Feb', price: 'Numbers only, e.g. 9,999', duration: 'e.g. 5N / 6D',
+    rotatingWords: 'These words animate in the headline one after another.',
+    videoUrl: 'MP4 file (upload, max 40 MB) or a YouTube link.'
+  };
+  var LONG = /^(subtitle|description|text|address)$/;
+  var IMG = /^(image|poster)$/;
+
+  function toast(msg, kind) {
+    var t = $('#toast'); t.textContent = msg; t.className = 'toast show ' + (kind || '');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = 'toast'; }, 4200);
+  }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function label(key) { return LABELS[key] || String(key).replace(/([A-Z])/g, ' $1').replace(/^./, function (c) { return c.toUpperCase(); }); }
+  var ICONS = {
+    up: '<svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+    del: '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+    copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" class="chev"><path d="m9 6 6 6-6 6"/></svg>',
+    up2: '<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>'
+  };
+
+  /* ---------- GitHub API ---------- */
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch('https://api.github.com/repos/' + S.repo + path, {
+      method: opts.method || 'GET',
+      headers: { Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store'
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var er = new Error((j && j.message) || ('HTTP ' + r.status)); er.status = r.status; throw er; }
+        return j;
+      });
+    });
+  }
+  function b64encodeUtf8(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64decodeUtf8(b64) {
+    var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function loadContent() {
+    return api('/contents/' + FILE + '?ref=' + encodeURIComponent(S.branch)).then(function (j) {
+      S.sha = j.sha;
+      S.data = JSON.parse(b64decodeUtf8(j.content));
+      S.saved = JSON.stringify(S.data);
+    });
+  }
+  function uploadFile(path, base64, msg) {
+    return api('/contents/' + path, { method: 'PUT', body: { message: msg, content: base64, branch: S.branch } });
+  }
+
+  /* ---------- login ---------- */
+  function storage() { try { return window.localStorage; } catch (e) { return null; } }
+  function session() { try { return window.sessionStorage; } catch (e) { return null; } }
+  function readSaved() {
+    var ls = storage(), ss = session();
+    var tok = (ss && ss.getItem('vk-admin-token')) || (ls && ls.getItem('vk-admin-token')) || '';
+    var repo = (ls && ls.getItem('vk-admin-repo')) || 'heyansul/vktravels';
+    var br = (ls && ls.getItem('vk-admin-branch')) || 'main';
+    return { tok: tok, repo: repo, br: br };
+  }
+  function signIn(token, repo, branch, remember) {
+    S.token = token.trim(); S.repo = repo.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''); S.branch = branch.trim() || 'main';
+    $('#loginErr').textContent = ''; $('#loginBtn').disabled = true; $('#loginBtn').textContent = 'Checking…';
+    return api('').then(function (repoInfo) {
+      if (!repoInfo.permissions || !repoInfo.permissions.push) throw new Error('This token can read the site but not save changes. Give it “Contents: Read and write”.');
+      return loadContent();
+    }).then(function () {
+      var ls = storage(), ss = session();
+      if (ls) { ls.setItem('vk-admin-repo', S.repo); ls.setItem('vk-admin-branch', S.branch); }
+      if (remember && ls) ls.setItem('vk-admin-token', S.token); else if (ss) ss.setItem('vk-admin-token', S.token);
+      $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+      $('#repoLabel').textContent = S.repo + ' · ' + S.branch;
+      renderSide(); renderPanel(); updateDirty();
+    }).catch(function (e) {
+      var m = e.status === 401 ? 'That token was not accepted. Check it and try again.' :
+              e.status === 404 ? 'Repository or content.json not found. Check the repository settings, and that the token has access to this repository.' : e.message;
+      $('#loginErr').textContent = m;
+      var ss = session(), ls = storage(); if (ss) ss.removeItem('vk-admin-token'); if (ls) ls.removeItem('vk-admin-token');
+    }).then(function () { $('#loginBtn').disabled = false; $('#loginBtn').textContent = 'Sign in'; });
+  }
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault(); signIn($('#token').value, $('#repo').value, $('#branch').value, $('#remember').checked);
+  });
+  $('#logoutBtn').addEventListener('click', function () {
+    if (isDirty() && !confirm('You have unsaved changes. Sign out anyway?')) return;
+    var ss = session(), ls = storage(); if (ss) ss.removeItem('vk-admin-token'); if (ls) ls.removeItem('vk-admin-token');
+    location.reload();
+  });
+
+  /* ---------- dirty state ---------- */
+  function isDirty() { return S.data && JSON.stringify(S.data) !== S.saved; }
+  function updateDirty() {
+    var d = isDirty();
+    $('#savebar').classList.toggle('show', d);
+    var st = $('#status'); st.textContent = d ? 'Unsaved changes' : 'All changes saved'; st.className = 'status' + (d ? ' dirty' : '');
+  }
+  window.addEventListener('beforeunload', function (e) { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+  $('#discardBtn').addEventListener('click', function () {
+    if (!confirm('Discard all unsaved changes?')) return;
+    S.data = JSON.parse(S.saved); renderPanel(); updateDirty();
+  });
+  $('#saveBtn').addEventListener('click', save);
+
+  function save() {
+    var btn = $('#saveBtn'); btn.disabled = true; btn.textContent = 'Publishing…';
+    var body = JSON.stringify(S.data, null, 2) + '\n';
+    api('/contents/' + FILE, { method: 'PUT', body: { message: 'Update website content (admin)', content: b64encodeUtf8(body), sha: S.sha, branch: S.branch } })
+      .then(function (j) {
+        S.sha = j.content.sha; S.saved = JSON.stringify(S.data); updateDirty();
+        var st = $('#status'); st.textContent = 'Published · live in about a minute'; st.className = 'status ok';
+        toast('Saved! Your website updates in about a minute.', 'ok');
+      })
+      .catch(function (e) {
+        if (e.status === 409) toast('Someone else saved changes meanwhile. Copy your edits, then reload this page.', 'bad');
+        else toast('Could not save: ' + e.message, 'bad');
+      })
+      .then(function () { btn.disabled = false; btn.textContent = 'Save & publish'; });
+  }
+
+  /* ---------- layout ---------- */
+  function renderSide() {
+    var side = $('#side'); side.innerHTML = '';
+    SECTIONS.forEach(function (s) {
+      if (!(s[0] in S.data)) return;
+      side.appendChild(el('button', { type: 'button', class: s[0] === S.section ? 'on' : '', text: s[1], onclick: function () { S.section = s[0]; renderSide(); renderPanel(); window.scrollTo(0, 0); } }));
+    });
+    side.appendChild(el('div', { class: 'note', html: 'Edits are saved to your website when you press <strong>Save &amp; publish</strong>. The live site updates about a minute later.' }));
+  }
+  function renderPanel() {
+    var meta = SECTIONS.filter(function (s) { return s[0] === S.section; })[0] || [S.section, label(S.section), ''];
+    var p = $('#panel'); p.innerHTML = '';
+    p.appendChild(el('h2', { text: meta[1] }));
+    p.appendChild(el('p', { class: 'sub', text: meta[2] }));
+    p.appendChild(renderObject(S.data, S.section, S.data[S.section]));
+  }
+
+  /* ---------- generic editor ---------- */
+  function changed() { updateDirty(); }
+
+  function renderValue(parent, key, value, path) {
+    if (Array.isArray(value)) return renderArray(parent, key, value, path);
+    if (value && typeof value === 'object') {
+      var fs = el('fieldset', null, [el('legend', { text: label(key) })]);
+      Object.keys(value).forEach(function (k) { fs.appendChild(renderValue(value, k, value[k], path + '.' + k)); });
+      return fs;
+    }
+    if (IMG.test(key)) return renderImage(parent, key, path);
+    if (key === 'videoUrl') return renderVideo(parent, key, path);
+    return renderText(parent, key, path);
+  }
+  function renderObject(holder, key, obj) {
+    var wrap = el('div');
+    Object.keys(obj).forEach(function (k) { wrap.appendChild(renderValue(obj, k, obj[k], key + '.' + k)); });
+    return wrap;
+  }
+  function field(key, input, extra) {
+    var id = 'f' + Math.random().toString(36).slice(2, 9); input.id = id;
+    var f = el('div', { class: 'f' }, [el('label', { class: 'lbl', for: id, text: label(key) }), input]);
+    if (extra) f.appendChild(extra);
+    if (HINTS[key]) f.appendChild(el('div', { class: 'hint', text: HINTS[key] }));
+    return f;
+  }
+  function renderText(parent, key, path) {
+    var v = parent[key];
+    var long = LONG.test(key) || String(v || '').length > 90;
+    var inp = long ? el('textarea', { class: 'inp', rows: '3' }) : el('input', { class: 'inp' });
+    inp.value = v == null ? '' : v;
+    inp.addEventListener('input', function () { parent[key] = inp.value; changed(); });
+    return field(key, inp);
+  }
+
+  function itemTitle(o, i) {
+    if (typeof o !== 'object' || !o) return String(o);
+    return o.title || o.name || o.label || o.id || ('Item ' + (i + 1));
+  }
+  function blankLike(v) {
+    if (Array.isArray(v)) return [];
+    if (v && typeof v === 'object') { var o = {}; Object.keys(v).forEach(function (k) { o[k] = blankLike(v[k]); }); return o; }
+    return typeof v === 'number' ? 0 : '';
+  }
+  function renderArray(parent, key, arr, path) {
+    var box = el('div', { class: 'f' }, [el('div', { class: 'lbl', text: label(key) })]);
+    var list = el('div', { class: 'list' }); box.appendChild(list);
+    var isObj = arr.length ? typeof arr[0] === 'object' : /items|packages|seasons|stats/.test(key);
+    var template = arr.length ? blankLike(arr[0]) : (isObj ? { title: '' } : '');
+
+    function move(i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; draw(); changed(); }
+    function remove(i) { if (!confirm('Remove “' + itemTitle(arr[i], i) + '”?')) return; arr.splice(i, 1); draw(); changed(); }
+    function draw(openIndex) {
+      list.innerHTML = '';
+      arr.forEach(function (v, i) {
+        if (!isObj) {
+          var inp = el('input', { class: 'inp', value: v });
+          inp.value = v;
+          inp.addEventListener('input', function () { arr[i] = inp.value; changed(); });
+          list.appendChild(el('div', { class: 'row' }, [inp,
+            el('button', { type: 'button', class: 'btn btn--icon', title: 'Move up', html: ICONS.up, onclick: function () { move(i, -1); } }),
+            el('button', { type: 'button', class: 'btn btn--icon', title: 'Move down', html: ICONS.down, onclick: function () { move(i, 1); } }),
+            el('button', { type: 'button', class: 'btn btn--icon btn--danger', title: 'Remove', html: ICONS.del, onclick: function () { arr.splice(i, 1); draw(); changed(); } })]));
+          return;
+        }
+        var item = el('div', { class: 'item' + (i === openIndex ? ' open' : '') });
+        var thumbSrc = v.image ? resolveSrc(v.image) : '';
+        var titleEl = el('strong', { text: itemTitle(v, i) });
+        var head = el('div', { class: 'item__head' }, [
+          el('span', { html: ICONS.chev }),
+          thumbSrc ? el('img', { class: 'item__thumb', src: thumbSrc, alt: '' }) : null,
+          titleEl,
+          el('button', { type: 'button', class: 'btn btn--icon', title: 'Move up', html: ICONS.up, onclick: function (e) { e.stopPropagation(); move(i, -1); } }),
+          el('button', { type: 'button', class: 'btn btn--icon', title: 'Move down', html: ICONS.down, onclick: function (e) { e.stopPropagation(); move(i, 1); } }),
+          el('button', { type: 'button', class: 'btn btn--icon', title: 'Duplicate', html: ICONS.copy, onclick: function (e) { e.stopPropagation(); arr.splice(i + 1, 0, JSON.parse(JSON.stringify(v))); draw(i + 1); changed(); } }),
+          el('button', { type: 'button', class: 'btn btn--icon btn--danger', title: 'Remove', html: ICONS.del, onclick: function (e) { e.stopPropagation(); remove(i); } })
+        ]);
+        head.addEventListener('click', function () { item.classList.toggle('open'); });
+        var body = el('div', { class: 'item__body' });
+        Object.keys(v).forEach(function (k) { body.appendChild(renderValue(v, k, v[k], path + '.' + i + '.' + k)); });
+        body.addEventListener('input', function () { titleEl.textContent = itemTitle(v, i); });
+        item.appendChild(head); item.appendChild(body); list.appendChild(item);
+      });
+    }
+    draw();
+    box.appendChild(el('button', { type: 'button', class: 'btn btn--sm', html: ICONS.plus + ' Add ' + (isObj ? 'item' : 'line'), onclick: function () {
+      arr.push(JSON.parse(JSON.stringify(template))); draw(arr.length - 1); changed();
+    } }));
+    if (HINTS[key]) box.appendChild(el('div', { class: 'hint', text: HINTS[key] }));
+    return box;
+  }
+
+  /* ---------- images & video ---------- */
+  function resolveSrc(u) { u = String(u || ''); return /^https?:/.test(u) ? u : (u ? '../' + u.replace(/^\.?\//, '') : ''); }
+  function slug(s) { return String(s || 'file').toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'file'; }
+
+  function readAsDataURL(file) {
+    return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(file); });
+  }
+  function resizeImage(file, maxW) {
+    return readAsDataURL(file).then(function (url) {
+      return new Promise(function (res, rej) {
+        var im = new Image();
+        im.onload = function () {
+          var scale = Math.min(1, maxW / im.naturalWidth);
+          var w = Math.round(im.naturalWidth * scale), h = Math.round(im.naturalHeight * scale);
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
+          var keepAlpha = /png|webp/.test(file.type);
+          var type = keepAlpha ? 'image/webp' : 'image/jpeg';
+          var out = c.toDataURL(type, .85);
+          if (out.indexOf('data:image/webp') !== 0 && keepAlpha) { type = 'image/png'; out = c.toDataURL('image/png'); }
+          if (out.indexOf('data:image/webp') !== 0 && !keepAlpha) type = 'image/jpeg';
+          res({ dataUrl: out, ext: type === 'image/webp' ? 'webp' : type === 'image/png' ? 'png' : 'jpg' });
+        };
+        im.onerror = function () { rej(new Error('Could not read that image.')); };
+        im.src = url;
+      });
+    });
+  }
+
+  function renderImage(parent, key, path) {
+    var prev = el('div', { class: 'img__prev' });
+    var inp = el('input', { class: 'inp', placeholder: 'Image link or upload' });
+    var prog = el('span', { class: 'progress' });
+    function paint() { var s = resolveSrc(parent[key]); prev.innerHTML = s ? '' : 'No image'; if (s) prev.appendChild(el('img', { src: s, alt: '' })); }
+    inp.value = parent[key] || ''; paint();
+    inp.addEventListener('change', function () { parent[key] = inp.value.trim(); paint(); changed(); });
+    var file = el('input', { type: 'file', accept: 'image/*', class: 'hidden' });
+    file.addEventListener('change', function () {
+      var f = file.files[0]; if (!f) return;
+      prog.textContent = 'Preparing…';
+      resizeImage(f, 1600).then(function (r) {
+        var path = 'assets/uploads/' + Date.now() + '-' + slug(f.name) + '.' + r.ext;
+        prog.textContent = 'Uploading…';
+        return uploadFile(path, r.dataUrl.split(',')[1], 'Upload image ' + f.name + ' (admin)').then(function () {
+          parent[key] = path; inp.value = path;
+          prev.innerHTML = ''; prev.appendChild(el('img', { src: r.dataUrl, alt: '' }));
+          prog.textContent = 'Uploaded ✓ — press Save & publish'; changed();
+        });
+      }).catch(function (e) { prog.textContent = ''; toast('Upload failed: ' + e.message, 'bad'); })
+        .then(function () { file.value = ''; });
+    });
+    var actions = el('div', { class: 'img__actions' }, [
+      el('button', { type: 'button', class: 'btn btn--sm', html: ICONS.up2 + ' Upload image', onclick: function () { file.click(); } }),
+      el('button', { type: 'button', class: 'btn btn--sm btn--danger', text: 'Remove', onclick: function () { parent[key] = ''; inp.value = ''; paint(); changed(); } }),
+      prog, file
+    ]);
+    var right = el('div', null, [inp, actions]);
+    var id = 'f' + Math.random().toString(36).slice(2, 9); inp.id = id;
+    var f = el('div', { class: 'f' }, [el('label', { class: 'lbl', for: id, text: label(key) }), el('div', { class: 'img' }, [prev, right])]);
+    if (HINTS[key]) f.appendChild(el('div', { class: 'hint', text: HINTS[key] }));
+    return f;
+  }
+
+  function renderVideo(parent, key, path) {
+    var prev = el('div', { class: 'img__prev' });
+    var inp = el('input', { class: 'inp', placeholder: 'YouTube link or upload an MP4' });
+    var prog = el('span', { class: 'progress' });
+    function paint() {
+      var u = parent[key] || ''; prev.innerHTML = '';
+      if (!u) prev.textContent = 'No video';
+      else if (/youtu\.?be/.test(u)) prev.textContent = 'YouTube video';
+      else { var v = el('video', { src: resolveSrc(u), muted: '', playsinline: '', preload: 'metadata' }); prev.appendChild(v); }
+    }
+    inp.value = parent[key] || ''; paint();
+    inp.addEventListener('change', function () { parent[key] = inp.value.trim(); paint(); changed(); });
+    var file = el('input', { type: 'file', accept: 'video/mp4', class: 'hidden' });
+    file.addEventListener('change', function () {
+      var f = file.files[0]; if (!f) return;
+      if (f.size > 40 * 1024 * 1024) { toast('That video is over 40 MB. Compress it, or upload to YouTube and paste the link.', 'bad'); file.value = ''; return; }
+      prog.textContent = 'Uploading ' + Math.round(f.size / 1048576) + ' MB…';
+      readAsDataURL(f).then(function (d) {
+        var path = 'assets/uploads/' + Date.now() + '-' + slug(f.name) + '.mp4';
+        return uploadFile(path, d.split(',')[1], 'Upload video ' + f.name + ' (admin)').then(function () {
+          parent[key] = path; inp.value = path; paint(); prog.textContent = 'Uploaded ✓ — press Save & publish'; changed();
+        });
+      }).catch(function (e) { prog.textContent = ''; toast('Upload failed: ' + e.message, 'bad'); })
+        .then(function () { file.value = ''; });
+    });
+    var actions = el('div', { class: 'img__actions' }, [
+      el('button', { type: 'button', class: 'btn btn--sm', html: ICONS.up2 + ' Upload MP4', onclick: function () { file.click(); } }), prog, file
+    ]);
+    var id = 'f' + Math.random().toString(36).slice(2, 9); inp.id = id;
+    var f = el('div', { class: 'f' }, [el('label', { class: 'lbl', for: id, text: label(key) }), el('div', { class: 'img' }, [prev, el('div', null, [inp, actions])])]);
+    f.appendChild(el('div', { class: 'hint', text: HINTS.videoUrl }));
+    return f;
+  }
+
+  /* ---------- auto sign-in ---------- */
+  var saved = readSaved();
+  $('#repo').value = saved.repo; $('#branch').value = saved.br;
+  if (saved.tok) signIn(saved.tok, saved.repo, saved.br, !!(storage() && storage().getItem('vk-admin-token')));
+})();
+</script>
+</body>
+</html>
