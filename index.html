@@ -63,6 +63,7 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
       </button>
+      <button class="btn btn--wa btn--sm nav__wa" type="button" data-wa-open aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6a7 7 0 0 0 3 2.8c.2.1.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.3 1.6-1.5 2-1.2.3-2.9 0-5-1.6-2-1.5-3.2-3.6-3.4-4.6-.2-1.1.1-2 .4-2.8z"/></svg><span>WhatsApp</span></button>
       <a class="btn btn--primary btn--sm nav__call" data-href="tel" href="tel:+918377991165">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         <span data-c="site.phone">+91 83779 91165</span>
@@ -82,9 +83,9 @@
     <svg class="cloud cloud--2" data-speed="0.32" data-mouse="20" viewBox="0 0 200 60"><path d="M30 52h140a22 22 0 0 0 0-44 30 30 0 0 0-55-6A26 26 0 0 0 64 20 18 18 0 0 0 30 52z"/></svg>
     <svg class="cloud cloud--3" data-speed="0.18" data-mouse="8" viewBox="0 0 200 60"><path d="M30 52h140a22 22 0 0 0 0-44 30 30 0 0 0-55-6A26 26 0 0 0 64 20 18 18 0 0 0 30 52z"/></svg>
 
-    <svg class="range range--far" data-speed="0.28" data-mouse="6" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 230 L120 150 L210 200 L330 90 L450 190 L560 120 L680 210 L800 70 L930 180 L1040 110 L1170 200 L1290 100 L1440 170 V320 H0Z"/></svg>
-    <svg class="range range--mid" data-speed="0.18" data-mouse="12" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 250 L160 170 L290 240 L420 150 L560 245 L700 180 L860 250 L1000 160 L1150 240 L1300 175 L1440 230 V320 H0Z"/></svg>
-    <svg class="range range--near" data-speed="0.08" data-mouse="18" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 270 C200 220 360 290 560 250 C760 210 900 280 1100 250 C1260 226 1360 260 1440 248 V320 H0Z"/></svg>
+    <svg class="range range--far" data-speed="0.28" data-mouse="6" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice"><path d="M0 230 L120 150 L210 200 L330 90 L450 190 L560 120 L680 210 L800 70 L930 180 L1040 110 L1170 200 L1290 100 L1440 170 V320 H0Z"/></svg>
+    <svg class="range range--mid" data-speed="0.18" data-mouse="12" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice"><path d="M0 250 L160 170 L290 240 L420 150 L560 245 L700 180 L860 250 L1000 160 L1150 240 L1300 175 L1440 230 V320 H0Z"/></svg>
+    <svg class="range range--near" data-speed="0.08" data-mouse="18" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice"><path d="M0 270 C200 220 360 290 560 250 C760 210 900 280 1100 250 C1260 226 1360 260 1440 248 V320 H0Z"/></svg>
   </div>
 
   <div class="hero__inner container">
@@ -105,6 +106,12 @@
     </div>
 
     <div class="hero__stage" aria-hidden="true">
+      <svg class="stamp" viewBox="0 0 120 120">
+        <defs><path id="stampPath" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+        <circle cx="60" cy="60" r="56" class="stamp__ring"/><circle cx="60" cy="60" r="33" class="stamp__ring stamp__ring--in"/>
+        <text class="stamp__text"><textPath href="#stampPath" startOffset="0">ALL INDIA PERMIT · BUS · TRAVELLER · CAB ·</textPath></text>
+        <g class="stamp__bus" transform="translate(42 47)"><rect x="1" y="3" width="34" height="18" rx="4"/><rect class="w" x="5" y="6" width="7" height="6" rx="1.5"/><rect class="w" x="14" y="6" width="7" height="6" rx="1.5"/><rect class="w" x="23" y="6" width="9" height="6" rx="1.5"/><circle cx="9" cy="22" r="3.4"/><circle cx="27" cy="22" r="3.4"/></g>
+      </svg>
       <div class="route-pin route-pin--a"><svg viewBox="0 0 22 30"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 30 11 30s11-11.1 11-19.2C22 4.8 17.1 0 11 0z"/><circle cx="11" cy="10.8" r="4.2"/></svg></div>
       <div class="route-pin route-pin--b"><svg viewBox="0 0 22 30"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 30 11 30s11-11.1 11-19.2C22 4.8 17.1 0 11 0z"/><circle cx="11" cy="10.8" r="4.2"/></svg></div>
       <div class="bus" id="heroBus">
@@ -139,6 +146,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
   </div>
+  <div class="marquee" aria-label="Popular routes">
+    <div class="marquee__track" id="marquee"></div>
+  </div>
 </section>
 
 <!-- ============ 2. FLEET ============ -->
@@ -164,27 +174,37 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         <span data-c="video.buttonLabel">Open the door</span>
       </button>
-      <p class="hint">Scroll here and the door opens by itself.</p>
+      <p class="hint">The door opens by itself when you scroll here — or use the button.</p>
     </header>
 
-    <div class="coach reveal" id="coach">
-      <div class="coach__body">
-        <div class="coach__roof"></div>
-        <div class="coach__windows"><i></i><i></i><i></i><i></i></div>
-        <div class="coach__stripe"></div>
-        <div class="coach__logo"><img src="assets/brand/monogram.png" alt=""></div>
-        <div class="coach__doorway">
-          <div class="coach__inside"></div>
-          <div class="coach__door"><span class="coach__handle"></span><span class="coach__doorwin"></span></div>
+    <div class="ride reveal" id="coach">
+      <div class="ride__stage" id="rideStage">
+        <div class="ride__ground"><span></span></div>
+        <div class="ride__bus" id="rideBus">
+          <img class="ride__body" src="assets/traveller.webp" alt="VK Tours Tempo Traveller" width="839" height="428">
+          <div class="ride__inside" id="rideInside"><i></i><i></i><i></i></div>
+          <div class="ride__doorwrap"><img class="ride__door" src="assets/traveller.webp" alt="" width="839" height="428"></div>
+          <span class="ride__wheel ride__wheel--r"></span>
+          <span class="ride__wheel ride__wheel--f"></span>
+          <span class="ride__light"></span>
+          <div class="ride__shadow"></div>
         </div>
-        <div class="coach__wheel coach__wheel--a"></div>
-        <div class="coach__wheel coach__wheel--b"></div>
+        <div class="ride__screen" id="coachScreen">
+          <div class="coach__media" id="coachMedia"></div>
+          <button class="coach__close" id="coachClose" type="button" aria-label="Close video and shut the door">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="coach__screen" id="coachScreen">
-        <div class="coach__media" id="coachMedia"></div>
-        <button class="coach__close" id="coachClose" type="button" aria-label="Close video">
-          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
+      <div class="ride__bar">
+        <span class="ride__state" id="rideState">Door closed</span>
+        <div class="ride__ctrl">
+          <button class="chip" type="button" id="soundBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="s-on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="s-off" d="m16 9 5 6M21 9l-5 6"/></svg>
+            <span>Sound</span></button>
+          <button class="chip" type="button" id="replayBtn">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Replay drive</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -192,6 +212,7 @@
 
 <!-- ============ 4. SEASONAL PACKAGES ============ -->
 <section class="section" id="packages">
+  <div class="season-sky" id="seasonSky" aria-hidden="true"></div>
   <div class="container">
     <header class="section__head reveal">
       <p class="eyebrow" data-c="packages.eyebrow">Seasonal packages</p>
@@ -292,15 +313,57 @@
     <nav class="footer__links" aria-label="Footer">
       <a href="#fleet">Fleet</a><a href="#packages">Packages</a><a href="#why">Why VK</a><a href="#contact">Contact</a>
     </nav>
-    <div class="footer__route" aria-hidden="true"><i class="a"></i><span></span><i class="b"></i></div>
+    <div class="footer__route" aria-hidden="true"><i class="a"></i><span></span><i class="b"></i><img class="footer__bus" src="assets/traveller.webp" alt=""></div>
     <p class="footer__copy"><span>&copy; <span id="year">2026</span> <span data-c="site.legalName">Vibhav Kansal Tour and Travels</span>. All rights reserved.</span>
       <span class="footer__credit">Destination photos via Unsplash</span></p>
   </div>
 </footer>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/918377991165" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a class="wa-float" id="waFloat" href="https://wa.me/918377991165" target="_blank" rel="noopener" data-wa-open aria-label="Chat on WhatsApp"><span class="wa-float__ping"></span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6a7 7 0 0 0 3 2.8c.2.1.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.3 1.6-1.5 2-1.2.3-2.9 0-5-1.6-2-1.5-3.2-3.6-3.4-4.6-.2-1.1.1-2 .4-2.8z"/></svg>
 </a>
+
+<!-- WhatsApp chat popup -->
+<div class="wachat" id="waChat" role="dialog" aria-modal="false" aria-labelledby="waTitle" hidden>
+  <header class="wachat__head">
+    <img src="assets/monogram-light.webp" alt="">
+    <div><strong id="waTitle" data-c="whatsappChat.title">VK Tours &amp; Travels</strong><small data-c="whatsappChat.status">Typically replies within an hour</small></div>
+    <button type="button" class="wachat__x" data-wa-close aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="wachat__body" id="waBody"></div>
+  <form class="wachat__form" id="waForm" hidden>
+    <div class="wachat__row">
+      <label><span>Travel date</span><input type="date" name="date"></label>
+      <label><span>Travellers</span><input type="number" name="pax" min="1" max="60" value="12"></label>
+    </div>
+    <label><span>Your name</span><input name="name" autocomplete="name" placeholder="Optional"></label>
+    <button class="btn btn--wa btn--block" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6a7 7 0 0 0 3 2.8c.2.1.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.3 1.6-1.5 2-1.2.3-2.9 0-5-1.6-2-1.5-3.2-3.6-3.4-4.6-.2-1.1.1-2 .4-2.8z"/></svg><span>Continue on WhatsApp</span></button>
+  </form>
+</div>
+
+<!-- Exit-intent popup -->
+<div class="modal" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle" hidden>
+  <div class="modal__backdrop" data-exit-close></div>
+  <div class="modal__card">
+    <button type="button" class="modal__x" data-exit-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal__art" aria-hidden="true">
+      <div class="modal__ticket"><span>NOIDA</span><i></i><span id="exitTo">MANALI</span></div>
+      <img src="assets/traveller.webp" alt="">
+    </div>
+    <div class="modal__body">
+      <p class="eyebrow" data-c="exitPopup.eyebrow">Before you go</p>
+      <h3 id="exitTitle" data-c="exitPopup.title">Get a free trip plan on WhatsApp</h3>
+      <p data-c="exitPopup.text">Tell us where you're headed — we'll send a route, vehicle and price within the hour. No spam, no calls unless you ask.</p>
+      <form id="exitForm" class="modal__form">
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Mobile number</span><input name="phone" type="tel" inputmode="tel" required></label>
+        <label class="field modal__full"><span>Where to?</span><input name="to" list="pkgOptions" placeholder="e.g. Manali" required></label>
+        <button class="btn btn--accent btn--block modal__full" type="submit"><span data-c="exitPopup.button">Send me the plan</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

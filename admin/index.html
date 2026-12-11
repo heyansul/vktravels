@@ -193,7 +193,9 @@
     ['video', 'Inside the ride (video)', 'The bus-door section. Upload an MP4 or paste a YouTube link.'],
     ['packages', 'Seasonal packages', 'Seasons and their packages, prices and photos. The current season is picked automatically.'],
     ['why', 'Why VK', 'Reasons to book and the numbers strip.'],
-    ['contact', 'Enquiry form', 'Heading and button text above the enquiry form.']
+    ['contact', 'Enquiry form', 'Heading and button text above the enquiry form.'],
+    ['whatsappChat', 'WhatsApp chat popup', 'The questions shown when someone taps a WhatsApp button, before WhatsApp opens.'],
+    ['exitPopup', 'Exit popup', 'The form shown once when a visitor is about to leave the site.']
   ];
   var LABELS = {
     brandName: 'Brand name', legalName: 'Copyright name (footer)', tagline: 'Tagline', permitLine: 'Line under the logo',
@@ -205,7 +207,9 @@
     text: 'Text', buttonLabel: 'Button text', videoUrl: 'Video', poster: 'Cover image (shown before the video plays)',
     currency: 'Currency symbol', priceNote: 'Text after price', seasons: 'Seasons', id: 'Season key', months: 'Months',
     packages: 'Packages', region: 'Region / route', duration: 'Duration', price: 'Price (starting from)', highlights: 'Highlights',
-    stats: 'Numbers strip', value: 'Number', suffix: 'After the number', label: 'Label', submitLabel: 'Button text'
+    stats: 'Numbers strip', value: 'Number', suffix: 'After the number', label: 'Label', submitLabel: 'Button text',
+    fromCity: 'Starting city (shown on package tickets)', popularRoutes: 'Popular routes strip', loop: 'Play the video on loop', autoOpen: 'Open the door automatically when scrolled into view',
+    greeting: 'Greeting message', question: 'Question', options: 'Answer buttons', followUp: 'Follow-up message', status: 'Status line', enabled: 'Show this popup', button: 'Button text'
   };
   var HINTS = {
     whatsappNumber: 'Digits only with country code, e.g. 918377991165. Enquiries open WhatsApp to this number.',
@@ -214,7 +218,10 @@
     id: 'Keep as winter, summer, monsoon or festive – it decides the icon and which season shows first.',
     months: 'e.g. Dec – Feb', price: 'Numbers only, e.g. 9,999', duration: 'e.g. 5N / 6D',
     rotatingWords: 'These words animate in the headline one after another.',
-    videoUrl: 'MP4 file (upload, max 40 MB) or a YouTube link.'
+    videoUrl: 'MP4 file (upload, max 40 MB) or a YouTube link.',
+    popularRoutes: 'Write each as From → To, e.g. Noida → Manali.',
+    options: 'Visitors tap one of these; it goes into their WhatsApp message.',
+    enabled: 'Shown once per visit, never after the visitor has already sent an enquiry.'
   };
   var LONG = /^(subtitle|description|text|address)$/;
   var IMG = /^(image|poster)$/;
@@ -380,6 +387,7 @@
     }
     if (IMG.test(key)) return renderImage(parent, key, path);
     if (key === 'videoUrl') return renderVideo(parent, key, path);
+    if (typeof value === 'boolean') return renderBool(parent, key);
     return renderText(parent, key, path);
   }
   function renderObject(holder, key, obj) {
@@ -403,6 +411,13 @@
     return field(key, inp);
   }
 
+  function renderBool(parent, key) {
+    var cb = el('input', { type: 'checkbox' }); cb.checked = !!parent[key];
+    cb.addEventListener('change', function () { parent[key] = cb.checked; changed(); });
+    var f = el('div', { class: 'f' }, [el('label', { class: 'chk', style: 'margin:0' }, [cb, ' ' + label(key)])]);
+    if (HINTS[key]) f.appendChild(el('div', { class: 'hint', text: HINTS[key] }));
+    return f;
+  }
   function itemTitle(o, i) {
     if (typeof o !== 'object' || !o) return String(o);
     return o.title || o.name || o.label || o.id || ('Item ' + (i + 1));

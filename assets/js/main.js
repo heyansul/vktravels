@@ -100,6 +100,14 @@
       return '<li>' + svg('check') + esc(b) + '</li>';
     }).join('');
     startRotator(h.rotatingWords && h.rotatingWords.length ? h.rotatingWords : ['India']);
+    var routes = h.popularRoutes || [];
+    var busIco = '<svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="2" width="33" height="16" rx="4"/><path d="M5 7h26M13 2v9M22 2v9"/><circle cx="9" cy="19.5" r="3"/><circle cx="27" cy="19.5" r="3"/></svg>';
+    var one = routes.map(function (r) {
+      var parts = String(r).split('→');
+      return '<span class="marquee__item">' + busIco + esc(parts[0].trim()) + (parts[1] ? ' <span class="marquee__arrow">→</span> ' + esc(parts[1].trim()) : '') + '</span>';
+    }).join('');
+    $('#marquee').innerHTML = one + one;
+    $('#marquee').parentNode.hidden = !routes.length;
   }
 
   var rotTimer;
@@ -180,17 +188,43 @@
     $('#pkgOptions').innerHTML = opts.map(function (o) { return '<option value="' + esc(o) + '">'; }).join('');
   }
 
+  var sky = $('#seasonSky'), activeSeason = 'winter';
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function makeFx(season) {
+    var out = [], i, n;
+    if (season === 'winter') {
+      for (i = 0; i < 38; i++) out.push('<i style="--x:' + rnd(-5, 102).toFixed(1) + '%;--s:' + rnd(2, 6.5).toFixed(1) + 'px;--o:' + rnd(.55, 1).toFixed(2) + ';--d:' + rnd(3.2, 7).toFixed(2) + 's;--dl:-' + rnd(0, 7).toFixed(2) + 's;--dx:' + rnd(-40, 40).toFixed(0) + 'px"></i>');
+    } else if (season === 'summer') {
+      for (i = 0; i < 18; i++) out.push('<i style="--x:' + rnd(0, 100).toFixed(1) + '%;--s:' + rnd(2.5, 6).toFixed(1) + 'px;--o:' + rnd(.5, .95).toFixed(2) + ';--d:' + rnd(3, 6).toFixed(2) + 's;--dl:-' + rnd(0, 6).toFixed(2) + 's;--dx:' + rnd(-30, 30).toFixed(0) + 'px"></i>');
+    } else if (season === 'monsoon') {
+      for (i = 0; i < 60; i++) out.push('<i style="--x:' + rnd(-5, 125).toFixed(1) + '%;--h:' + rnd(12, 26).toFixed(0) + 'px;--o:' + rnd(.35, .9).toFixed(2) + ';--d:' + rnd(.5, .85).toFixed(2) + 's;--dl:-' + rnd(0, 1).toFixed(2) + 's"></i>');
+    } else {
+      var cols = ['#FF9933', '#FFB020', '#E8721C', '#FFD24D', '#F25C2A'];
+      for (i = 0; i < 14; i++) out.push('<i class="sp" style="--x:' + rnd(4, 94).toFixed(1) + '%;--y:' + rnd(6, 80).toFixed(1) + '%;--s:' + rnd(8, 15).toFixed(0) + 'px;--d:' + rnd(1.6, 3).toFixed(2) + 's;--dl:-' + rnd(0, 3).toFixed(2) + 's"></i>');
+      for (i = 0; i < 18; i++) out.push('<i class="pt" style="--x:' + rnd(-5, 100).toFixed(1) + '%;--s:' + rnd(6, 10).toFixed(0) + 'px;--c:' + cols[i % cols.length] + ';--d:' + rnd(3, 6).toFixed(2) + 's;--dl:-' + rnd(0, 6).toFixed(2) + 's;--dx:' + rnd(-50, 50).toFixed(0) + 'px"></i>');
+    }
+    return out.join('');
+  }
+  function fxKey(id) { return /winter|summer|monsoon|festive/.test(id) ? id : 'summer'; }
+  function setSky(id) { if (sky) sky.setAttribute('data-season', fxKey(id)); }
+
   function renderPackages(id) {
     var P = C.packages || {};
     var s = (P.seasons || []).filter(function (x) { return x.id === id; })[0] || { packages: [] };
-    var cur = P.currency || '₹';
+    var cur = P.currency || '₹', from = (C.site && C.site.fromCity) || 'Delhi NCR', fk = fxKey(id);
+    activeSeason = id; setSky(id);
     $('#pkgList').innerHTML = (s.packages || []).map(function (p) {
       var img = safeUrl(p.image);
-      return '<article class="pkg card">' +
+      var to = String(p.region || p.title || '').split(/[·,]/)[0].trim();
+      return '<article class="pkg card fx-' + fk + '">' +
         '<div class="pkg__media">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '') +
+        '<div class="fx fx--' + fk + '" aria-hidden="true"></div>' +
         '<span class="pkg__dur">' + esc(p.duration) + '</span>' +
+        '<span class="pkg__pass">' + esc(String(s.name || '').split(/[\s&/]+/)[0]) + ' pass</span>' +
         '<span class="pkg__region">' + svg('pin') + esc(p.region) + '</span></div>' +
-        '<div class="pkg__body"><h3>' + esc(p.title) + '</h3>' +
+        '<div class="pkg__body">' +
+        '<div class="pkg__route"><span>' + esc(from) + '</span><i><b></b></i><span>' + esc(to) + '</span></div>' +
+        '<h3>' + esc(p.title) + '</h3>' +
         '<ul class="pkg__hl">' + (p.highlights || []).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' +
         '<div class="pkg__foot"><div class="price"><small>Starting from</small><strong>' + esc(cur) + esc(p.price) + '</strong><em>' + esc(P.priceNote || '') + '</em></div>' +
         '<a class="btn btn--primary btn--sm" href="#contact" data-pkg="' + esc(p.title) + '">Enquire</a></div></div></article>';
@@ -201,6 +235,37 @@
         setTimeout(function () { f.elements.name.focus({ preventScroll: true }); }, 700);
       });
     });
+    wireFx();
+  }
+
+  var fxIO = null;
+  function fxOn(card) {
+    if (reduceMotion || card.classList.contains('fx-on')) return;
+    var layer = $('.fx', card); layer.innerHTML = makeFx(fxKey(activeSeason));
+    card.classList.add('fx-on'); setSky(activeSeason);
+  }
+  function fxOff(card) {
+    card.classList.remove('fx-on');
+    var layer = $('.fx', card); setTimeout(function () { if (!card.classList.contains('fx-on')) layer.innerHTML = ''; }, 650);
+  }
+  function wireFx() {
+    var cards = $$('.pkg');
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHover) {
+      cards.forEach(function (c) {
+        c.addEventListener('mouseenter', function () { fxOn(c); });
+        c.addEventListener('mouseleave', function () { fxOff(c); });
+        c.addEventListener('focusin', function () { fxOn(c); });
+        c.addEventListener('focusout', function () { fxOff(c); });
+      });
+    } else if ('IntersectionObserver' in window) {
+      // touch screens: play the season effect on the card that is centred in view
+      if (fxIO) fxIO.disconnect();
+      fxIO = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { en.intersectionRatio > 0.75 ? fxOn(en.target) : fxOff(en.target); });
+      }, { threshold: [0, 0.75], root: null });
+      cards.forEach(function (c) { fxIO.observe(c); c.addEventListener('click', function () { fxOn(c); }); });
+    }
   }
 
   /* ---------------- why ---------------- */
@@ -229,37 +294,86 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------------- video door ---------------- */
+  /* ---------------- inside the ride: real Traveller, door, looping video ---------------- */
   function isYouTube(u) { return /youtu\.?be/.test(u); }
-  function ytEmbed(u) {
-    var m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);
-    return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&mute=1&playsinline=1&rel=0' : '';
+  function ytId(u) { var m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/); return m ? m[1] : ''; }
+  var ride = $('#coach'), media = $('#coachMedia'), stage = $('#rideStage'), rideBus = $('#rideBus');
+  var doorBtn = $('#doorBtn'), soundBtn = $('#soundBtn'), stateEl = $('#rideState');
+  var R = { drove: false, open: false, playing: false, timers: [] };
+  function later(fn, ms) { R.timers.push(setTimeout(fn, reduceMotion ? 0 : ms)); }
+  function clearTimers() { R.timers.forEach(clearTimeout); R.timers = []; }
+  function setState(t) { stateEl.textContent = t; }
+  function setDoorLabel() {
+    var lbl = $('span', doorBtn);
+    lbl.textContent = R.open ? 'Close the door' : ((C.video && C.video.buttonLabel) || 'Open the door');
   }
-  var coach = $('#coach'), media = $('#coachMedia'), opened = false;
-
+  function placeScreen() {
+    // start the video exactly inside the doorway, then grow it to fill the stage
+    var sb = stage.getBoundingClientRect(), bb = rideBus.getBoundingClientRect();
+    if (!sb.width || !bb.width) return;
+    var l = bb.left + bb.width * .4827 - sb.left, r = sb.right - (bb.left + bb.width * .6246);
+    var t = bb.top + bb.height * .1495 - sb.top, btm = sb.bottom - (bb.top + bb.height * .785);
+    stage.style.setProperty('--cl', l.toFixed(1) + 'px'); stage.style.setProperty('--cr', r.toFixed(1) + 'px');
+    stage.style.setProperty('--ct', t.toFixed(1) + 'px'); stage.style.setProperty('--cb', btm.toFixed(1) + 'px');
+  }
+  function drive(cb) {
+    if (R.drove) { cb && cb(); return; }
+    R.drove = true; setState('Arriving…');
+    ride.classList.remove('is-arrived'); void rideBus.offsetWidth;
+    ride.classList.add('is-driving');
+    later(function () { ride.classList.add('is-arrived'); setState('Door closed'); cb && cb(); }, 2650);
+  }
+  function mountVideo() {
+    var V = C.video || {}, u = safeUrl(V.videoUrl), loop = V.loop !== false;
+    if (!u) { media.innerHTML = ''; return; }
+    if (isYouTube(u)) {
+      var id = ytId(u);
+      media.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(id) + '?autoplay=1&mute=1&playsinline=1&rel=0' + (loop ? '&loop=1&playlist=' + esc(id) : '') +
+        '" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      soundBtn.hidden = true;
+    } else {
+      media.innerHTML = '<video playsinline muted ' + (loop ? 'loop ' : '') + 'controls preload="metadata"' +
+        (V.poster ? ' poster="' + esc(safeUrl(V.poster)) + '"' : '') + '><source src="' + esc(u) + '" type="video/mp4"></video>';
+      soundBtn.hidden = false; soundBtn.setAttribute('aria-pressed', 'false');
+      var v = $('video', media); v.play().catch(function () {});
+    }
+  }
   function openDoor() {
-    if (opened) return; opened = true;
-    coach.classList.add('is-open');
-    setTimeout(function () {
-      var V = C.video || {}; var u = safeUrl(V.videoUrl);
-      if (u && isYouTube(u)) {
-        media.innerHTML = '<iframe src="' + esc(ytEmbed(u)) + '" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      } else if (u) {
-        media.innerHTML = '<video playsinline muted controls preload="metadata"' + (V.poster ? ' poster="' + esc(safeUrl(V.poster)) + '"' : '') + '><source src="' + esc(u) + '" type="video/mp4"></video>';
-        var v = $('video', media);
-        v.play().catch(function () {});
-      }
-      coach.classList.add('is-playing');
-    }, reduceMotion ? 0 : 1000);
+    if (R.open) return;
+    clearTimers();
+    drive(function () {
+      R.open = true; ride.classList.add('is-open'); setDoorLabel(); setState('Door open');
+      later(function () {
+        placeScreen(); void stage.offsetWidth;
+        mountVideo(); ride.classList.add('is-playing'); R.playing = true; setState('Playing on loop');
+      }, 1300);
+    });
   }
   function closeDoor() {
-    coach.classList.remove('is-playing');
+    clearTimers();
     var v = $('video', media); if (v) v.pause();
-    setTimeout(function () { media.innerHTML = ''; coach.classList.remove('is-open'); opened = false; }, 900);
+    placeScreen();
+    ride.classList.remove('is-playing'); R.playing = false; setState('Closing…');
+    later(function () {
+      media.innerHTML = ''; ride.classList.remove('is-open'); ride.classList.add('is-closing'); setState('Closing door…');
+      later(function () { ride.classList.remove('is-closing'); R.open = false; setDoorLabel(); setState('Door closed'); }, 1000);
+    }, 900);
   }
-  $('#doorBtn').addEventListener('click', openDoor);
+  doorBtn.addEventListener('click', function () { R.open ? closeDoor() : openDoor(); });
   $('#coachClose').addEventListener('click', closeDoor);
-  coach.addEventListener('click', function (e) { if (!opened && !e.target.closest('.coach__close')) openDoor(); });
+  stage.addEventListener('click', function (e) { if (!R.open && !e.target.closest('button')) openDoor(); });
+  soundBtn.addEventListener('click', function () {
+    var v = $('video', media); if (!v) { openDoor(); return; }
+    v.muted = !v.muted; if (!v.muted) v.play().catch(function () {});
+    soundBtn.setAttribute('aria-pressed', String(!v.muted));
+  });
+  $('#replayBtn').addEventListener('click', function () {
+    clearTimers(); var v = $('video', media); if (v) v.pause();
+    media.innerHTML = ''; ride.className = ride.className.replace(/\bis-(driving|arrived|open|playing|closing)\b/g, '').trim();
+    R.drove = false; R.open = false; R.playing = false; setDoorLabel();
+    requestAnimationFrame(function () { drive(function () { later(openDoor, 500); }); });
+  });
+  window.addEventListener('resize', function () { if (R.open) placeScreen(); });
 
   /* ---------------- forms → WhatsApp (+ optional email endpoint) ---------------- */
   function waLink(text) {
@@ -285,7 +399,7 @@
       '• From: ' + f.from.value + '\n• To: ' + f.to.value + '\n• Date: ' + fmtDate(f.date.value) + '\n• Travellers: ' + f.pax.value;
     postEmail({ _subject: 'Quick quote request', from: f.from.value, to: f.to.value, date: f.date.value, travellers: f.pax.value });
     window.open(waLink(msg), '_blank', 'noopener');
-    toast('Opening WhatsApp with your trip details…');
+    toast('Opening WhatsApp with your trip details…'); markLead();
   });
 
   $('#enquiry').addEventListener('submit', function (e) {
@@ -309,7 +423,7 @@
     postEmail(Object.assign({ _subject: 'New trip enquiry — ' + d.to }, d));
     window.open(waLink(msg), '_blank', 'noopener');
     $('#formNote').textContent = 'Thanks ' + d.name.split(' ')[0] + '! WhatsApp has opened with your details — just press send.';
-    toast('Enquiry ready on WhatsApp ✓');
+    toast('Enquiry ready on WhatsApp ✓'); markLead();
   });
   $$('#enquiry input').forEach(function (el) { el.addEventListener('input', function () { el.closest('.field').classList.remove('is-invalid'); }); });
 
@@ -319,6 +433,102 @@
     $$('input[type="date"]').forEach(function (i) { i.min = new Date().toISOString().slice(0, 10); });
     var q = $('#quickForm').date; if (!q.value) q.value = iso;
   })();
+
+  /* ---------------- WhatsApp chat popup ---------------- */
+  var waChat = $('#waChat'), waBody = $('#waBody'), waForm = $('#waForm'), waFloat = $('#waFloat');
+  var chat = { choice: '', busy: false };
+  function hhmm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function bubble(text, who) {
+    var b = document.createElement('div'); b.className = 'bub bub--' + who;
+    b.innerHTML = esc(text) + '<small>' + hhmm() + (who === 'me' ? ' ✓✓' : '') + '</small>';
+    waBody.appendChild(b); waBody.scrollTop = waBody.scrollHeight; return b;
+  }
+  function botSay(text, delay) {
+    return new Promise(function (res) {
+      var t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+      waBody.appendChild(t); waBody.scrollTop = waBody.scrollHeight;
+      setTimeout(function () { t.remove(); bubble(text, 'bot'); res(); }, reduceMotion ? 0 : (delay || 700));
+    });
+  }
+  function openChat() {
+    var W = C.whatsappChat || {};
+    closeExit();
+    waChat.hidden = false; waFloat.classList.add('is-hidden');
+    if (waBody.childElementCount) return;
+    waForm.hidden = true; chat.choice = '';
+    botSay(W.greeting || 'Namaste! Planning a trip?', 500)
+      .then(function () { return botSay(W.question || 'What kind of trip is it?', 700); })
+      .then(function () {
+        var o = document.createElement('div'); o.className = 'opts';
+        o.innerHTML = (W.options || ['Holiday', 'Pilgrimage', 'Wedding', 'Cab']).map(function (x) { return '<button type="button">' + esc(x) + '</button>'; }).join('');
+        waBody.appendChild(o); waBody.scrollTop = waBody.scrollHeight;
+        $$('button', o).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            chat.choice = btn.textContent; o.remove(); bubble(chat.choice, 'me');
+            botSay(W.followUp || 'When are you travelling, and how many people?', 800).then(function () {
+              waForm.hidden = false;
+              var q = $('#quickForm'); if (q && q.date.value) waForm.date.value = q.date.value;
+              waForm.date.min = new Date().toISOString().slice(0, 10);
+              waBody.scrollTop = waBody.scrollHeight;
+            });
+          });
+        });
+      });
+  }
+  function closeChat() { waChat.hidden = true; waFloat.classList.remove('is-hidden'); }
+  $$('[data-wa-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); waChat.hidden ? openChat() : closeChat(); }); });
+  $$('[data-wa-close]').forEach(function (b) { b.addEventListener('click', closeChat); });
+  waForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = waForm, name = f.name.value.trim();
+    var msg = 'Hi VK Tours & Travels!' + (name ? ' I am ' + name + '.' : '') + '\n• Trip: ' + (chat.choice || 'Enquiry') +
+      (f.date.value ? '\n• Date: ' + fmtDate(f.date.value) : '') + '\n• Travellers: ' + (f.pax.value || '-') + '\nPlease share options and a quote.';
+    bubble('Opening WhatsApp…', 'me');
+    postEmail({ _subject: 'WhatsApp chat lead — ' + (chat.choice || ''), name: name, trip: chat.choice, date: f.date.value, travellers: f.pax.value });
+    window.open(waLink(msg), '_blank', 'noopener');
+    markLead();
+    setTimeout(closeChat, 1200);
+  });
+
+  /* ---------------- exit-intent popup ---------------- */
+  var exitModal = $('#exitModal'), exitShown = false, pageStart = Date.now();
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function markLead() { ss('vk-lead', '1'); }
+  function canShowExit() {
+    var X = C.exitPopup || {};
+    return X.enabled !== false && !exitShown && !ss('vk-exit') && !ss('vk-lead') && waChat.hidden && Date.now() - pageStart > 8000;
+  }
+  function showExit() {
+    if (!canShowExit()) return;
+    exitShown = true; ss('vk-exit', '1');
+    exitModal.hidden = false; document.body.style.overflow = 'hidden';
+    setTimeout(function () { var i = $('#exitForm').name; if (i && window.matchMedia('(pointer: fine)').matches) i.focus(); }, 300);
+  }
+  function closeExit() { if (!exitModal.hidden) { exitModal.hidden = true; document.body.style.overflow = ''; } }
+  $$('[data-exit-close]').forEach(function (b) { b.addEventListener('click', closeExit); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeExit(); closeChat(); } });
+  // desktop: pointer leaves through the top of the window
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 4) showExit(); });
+  // touch: a quick flick back up after reading a while, or 45 s on page with half the page seen
+  (function () {
+    var lastY = window.scrollY, lastT = Date.now(), maxSeen = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, t = Date.now(), v = (lastY - y) / Math.max(1, t - lastT);
+      maxSeen = Math.max(maxSeen, y / Math.max(1, document.body.scrollHeight - innerHeight));
+      if (window.matchMedia('(pointer: coarse)').matches && v > 2.2 && maxSeen > .35 && y > 400) showExit();
+      lastY = y; lastT = t;
+    }, { passive: true });
+    setTimeout(function () { if (window.matchMedia('(pointer: coarse)').matches && maxSeen > .5) showExit(); }, 45000);
+  })();
+  $('#exitForm').to.addEventListener('input', function (e) { $('#exitTo').textContent = (e.target.value || 'Manali').toUpperCase().slice(0, 14); });
+  $('#exitForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target;
+    if (!/^[\d+ ]{10,15}$/.test(f.phone.value.trim())) { f.phone.closest('.field').classList.add('is-invalid'); return; }
+    var msg = 'Hi VK Tours & Travels! Please send me a free trip plan.\n• Name: ' + f.name.value.trim() + '\n• Mobile: ' + f.phone.value.trim() + '\n• Destination: ' + f.to.value.trim();
+    postEmail({ _subject: 'Exit popup lead — ' + f.to.value, name: f.name.value, phone: f.phone.value, to: f.to.value });
+    window.open(waLink(msg), '_blank', 'noopener'); markLead(); closeExit();
+    toast('Thanks! WhatsApp has opened with your details — just press send.');
+  });
 
   /* ---------------- scroll effects ---------------- */
   var parallax = [], mouseEls = [], ticking = false, mx = 0, my = 0;
@@ -370,10 +580,19 @@
     }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
     $$('.reveal').forEach(function (e) { io.observe(e); });
 
+    var autoDone = false;
     var door = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting && en.intersectionRatio > 0.6) { openDoor(); door.disconnect(); } });
-    }, { threshold: [0.6] });
-    door.observe(coach);
+      entries.forEach(function (en) {
+        var v = $('video', media);
+        if (en.isIntersecting && en.intersectionRatio >= 0.5) {
+          if (!autoDone) {
+            autoDone = true;
+            if (!C.video || C.video.autoOpen !== false) drive(function () { later(openDoor, 450); }); else drive();
+          } else if (v && R.playing) v.play().catch(function () {});
+        } else if (!en.isIntersecting && v) v.pause();
+      });
+    }, { threshold: [0, 0.5] });
+    door.observe(stage);
 
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -386,7 +605,7 @@
   /* ---------------- boot ---------------- */
   function boot(data) {
     C = data || {};
-    bind(); renderHero(); renderFleet(); renderSeasons(); renderWhy();
+    bind(); renderHero(); renderFleet(); renderSeasons(); renderWhy(); setDoorLabel();
     $('#year').textContent = new Date().getFullYear();
     collectParallax(); heroH = $('.hero').offsetHeight || 1; onScroll(); observe();
   }

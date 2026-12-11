@@ -11,18 +11,42 @@
     "instagramUrl": "https://www.instagram.com/vktourandtravel/",
     "address": "Sai Enclave, Gejha Road, Bhangel, Noida 201304",
     "mapQuery": "Sai Enclave, Gejha Road, Bhangel, Noida 201304",
-    "formEmailEndpoint": ""
+    "formEmailEndpoint": "",
+    "fromCity": "Delhi NCR"
   },
   "hero": {
     "eyebrow": "All India Permit · Bus · Traveller · Cab",
     "titleLine1": "Every road in India,",
     "titleLine2": "one trusted ride to",
-    "rotatingWords": ["Manali", "Jaipur", "Kedarnath", "Kashmir", "Rishikesh", "Ladakh"],
+    "rotatingWords": [
+      "Manali",
+      "Jaipur",
+      "Kedarnath",
+      "Kashmir",
+      "Rishikesh",
+      "Ladakh"
+    ],
     "subtitle": "Clean Force Traveller tempo travellers, buses and cabs with experienced drivers. Family trips, pilgrimages, weddings and office outings from Noida & Delhi NCR to anywhere in India.",
     "image": "assets/traveller.webp",
     "primaryButton": "Plan my trip",
     "secondaryButton": "See seasonal packages",
-    "badges": ["Pickup across Delhi NCR", "Verified, experienced drivers", "Transparent per-km pricing"]
+    "badges": [
+      "Pickup across Delhi NCR",
+      "Verified, experienced drivers",
+      "Transparent per-km pricing"
+    ],
+    "popularRoutes": [
+      "Noida → Manali",
+      "Delhi → Jaipur",
+      "Noida → Kedarnath",
+      "Delhi → Rishikesh",
+      "Noida → Amritsar",
+      "Delhi → Nainital",
+      "Noida → Varanasi",
+      "Delhi → Srinagar",
+      "Noida → Udaipur",
+      "Delhi → Leh"
+    ]
   },
   "fleet": {
     "eyebrow": "Our fleet",
@@ -34,31 +58,48 @@
         "seats": "12 – 26 seats",
         "image": "assets/traveller.webp",
         "description": "Our most-booked ride. Push-back seats, AC, music system and plenty of luggage space for family and group tours.",
-        "features": ["AC with roof vents", "Push-back seats", "Luggage carrier", "Charging points"]
+        "features": [
+          "AC with roof vents",
+          "Push-back seats",
+          "Luggage carrier",
+          "Charging points"
+        ]
       },
       {
         "name": "Luxury Bus",
         "seats": "35 – 49 seats",
         "image": "",
         "description": "For weddings, school trips, pilgrim groups and corporate events. Comfortable, spacious and well maintained.",
-        "features": ["AC coach", "Reclining seats", "Mic & speakers", "Large boot space"]
+        "features": [
+          "AC coach",
+          "Reclining seats",
+          "Mic & speakers",
+          "Large boot space"
+        ]
       },
       {
         "name": "Cab",
         "seats": "4 – 7 seats",
         "image": "",
         "description": "Sedans and SUVs for airport runs, outstation trips and small families who want to travel at their own pace.",
-        "features": ["Sedan & SUV options", "Airport pickup & drop", "One-way & round trips", "Night driving"]
+        "features": [
+          "Sedan & SUV options",
+          "Airport pickup & drop",
+          "One-way & round trips",
+          "Night driving"
+        ]
       }
     ]
   },
   "video": {
     "eyebrow": "Step inside",
     "title": "Take a seat before you book",
-    "text": "Open the door and take a quick tour of our Traveller — seats, legroom, AC and everything you'll ride with.",
+    "text": "Watch our Traveller pull in and open its door — then take a quick tour of the seats, legroom and AC you'll ride with.",
     "buttonLabel": "Open the door",
     "videoUrl": "assets/video/placeholder.mp4",
-    "poster": "assets/video/poster.jpg"
+    "poster": "assets/video/poster.jpg",
+    "loop": true,
+    "autoOpen": true
   },
   "packages": {
     "eyebrow": "Seasonal packages",
@@ -78,7 +119,11 @@
             "duration": "5N / 6D",
             "price": "9,999",
             "image": "https://images.unsplash.com/photo-1677821374212-8c3e88292b1b?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Solang Valley snow", "Mall Road & Kufri", "Hotel + all transfers"]
+            "highlights": [
+              "Solang Valley snow",
+              "Mall Road & Kufri",
+              "Hotel + all transfers"
+            ]
           },
           {
             "title": "Royal Rajasthan Circuit",
@@ -86,7 +131,11 @@
             "duration": "6N / 7D",
             "price": "14,499",
             "image": "https://images.unsplash.com/photo-1524229648276-e66561fe45a9?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Amer Fort & Hawa Mahal", "Lake Pichola evening", "Desert dinner"]
+            "highlights": [
+              "Amer Fort & Hawa Mahal",
+              "Lake Pichola evening",
+              "Desert dinner"
+            ]
           },
           {
             "title": "Kashi & Ayodhya Darshan",
@@ -94,7 +143,11 @@
             "duration": "4N / 5D",
             "price": "8,499",
             "image": "https://images.unsplash.com/photo-1561359313-0639aad49ca6?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Ganga Aarti boat ride", "Ram Mandir darshan", "Prayagraj Sangam"]
+            "highlights": [
+              "Ganga Aarti boat ride",
+              "Ram Mandir darshan",
+              "Prayagraj Sangam"
+            ]
           }
         ]
       },
@@ -109,7 +162,11 @@
             "duration": "7N / 8D",
             "price": "24,999",
             "image": "https://images.unsplash.com/photo-1632979720170-9a1ab1b103d3?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Pangong Lake", "Khardung La pass", "Nubra Valley camps"]
+            "highlights": [
+              "Pangong Lake",
+              "Khardung La pass",
+              "Nubra Valley camps"
+            ]
           },
           {
             "title": "Kashmir – Paradise on Earth",
@@ -117,7 +174,11 @@
             "duration": "5N / 6D",
             "price": "16,999",
             "image": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Dal Lake houseboat", "Gulmarg gondola", "Betaab Valley"]
+            "highlights": [
+              "Dal Lake houseboat",
+              "Gulmarg gondola",
+              "Betaab Valley"
+            ]
           },
           {
             "title": "Nainital & Bhimtal Getaway",
@@ -125,7 +186,11 @@
             "duration": "3N / 4D",
             "price": "6,999",
             "image": "https://images.unsplash.com/photo-1732520860344-c4f483e5345c?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Naini Lake boating", "Snow View Point", "Kainchi Dham"]
+            "highlights": [
+              "Naini Lake boating",
+              "Snow View Point",
+              "Kainchi Dham"
+            ]
           }
         ]
       },
@@ -140,7 +205,11 @@
             "duration": "5N / 6D",
             "price": "13,999",
             "image": "https://images.unsplash.com/photo-1609828913552-f9138ed9e42d?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Houseboat night stay", "Tea gardens", "Kathakali show"]
+            "highlights": [
+              "Houseboat night stay",
+              "Tea gardens",
+              "Kathakali show"
+            ]
           },
           {
             "title": "Udaipur Monsoon Escape",
@@ -148,7 +217,11 @@
             "duration": "3N / 4D",
             "price": "7,999",
             "image": "https://images.unsplash.com/photo-1744385307864-50c38bbda91b?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["City Palace", "Sajjangarh sunset", "Lake-view stay"]
+            "highlights": [
+              "City Palace",
+              "Sajjangarh sunset",
+              "Lake-view stay"
+            ]
           },
           {
             "title": "Munnar Tea Trails",
@@ -156,7 +229,11 @@
             "duration": "3N / 4D",
             "price": "9,499",
             "image": "https://images.unsplash.com/photo-1736950825214-1b5e2bdbb5f8?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Tea museum", "Mattupetty Dam", "Misty viewpoints"]
+            "highlights": [
+              "Tea museum",
+              "Mattupetty Dam",
+              "Misty viewpoints"
+            ]
           }
         ]
       },
@@ -171,7 +248,11 @@
             "duration": "6N / 7D",
             "price": "17,999",
             "image": "https://images.unsplash.com/photo-1689736771471-5e46e579e1cb?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Helicopter / trek support", "Guptkashi stay", "Mana village"]
+            "highlights": [
+              "Helicopter / trek support",
+              "Guptkashi stay",
+              "Mana village"
+            ]
           },
           {
             "title": "Haridwar – Rishikesh Weekend",
@@ -179,7 +260,11 @@
             "duration": "2N / 3D",
             "price": "4,999",
             "image": "https://images.unsplash.com/photo-1570804485046-b5b8d795dc5d?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Har Ki Pauri aarti", "River rafting", "Laxman Jhula"]
+            "highlights": [
+              "Har Ki Pauri aarti",
+              "River rafting",
+              "Laxman Jhula"
+            ]
           },
           {
             "title": "Amritsar & Wagah Border",
@@ -187,7 +272,11 @@
             "duration": "2N / 3D",
             "price": "5,499",
             "image": "https://images.unsplash.com/photo-1652604244126-dc7d76c5639e?auto=format&fit=crop&w=900&q=75",
-            "highlights": ["Golden Temple", "Beating Retreat", "Jallianwala Bagh"]
+            "highlights": [
+              "Golden Temple",
+              "Beating Retreat",
+              "Jallianwala Bagh"
+            ]
           }
         ]
       }
@@ -197,16 +286,44 @@
     "eyebrow": "Why VK",
     "title": "Booked once, remembered for the ride",
     "items": [
-      { "title": "All India Permit", "text": "Cross state borders without stops for extra permits — one vehicle from start to finish." },
-      { "title": "Clean, serviced vehicles", "text": "Every vehicle is washed and checked before each trip. AC, seats and tyres included." },
-      { "title": "Experienced drivers", "text": "Drivers who know the hill roads, highways and the best dhabas on the way." },
-      { "title": "Clear pricing", "text": "Per-km or package pricing shared upfront. Tolls, parking and driver allowance explained." }
+      {
+        "title": "All India Permit",
+        "text": "Cross state borders without stops for extra permits — one vehicle from start to finish."
+      },
+      {
+        "title": "Clean, serviced vehicles",
+        "text": "Every vehicle is washed and checked before each trip. AC, seats and tyres included."
+      },
+      {
+        "title": "Experienced drivers",
+        "text": "Drivers who know the hill roads, highways and the best dhabas on the way."
+      },
+      {
+        "title": "Clear pricing",
+        "text": "Per-km or package pricing shared upfront. Tolls, parking and driver allowance explained."
+      }
     ],
     "stats": [
-      { "value": "28", "suffix": "+", "label": "States we drive to" },
-      { "value": "24", "suffix": "×7", "label": "Booking & trip support" },
-      { "value": "3", "suffix": "", "label": "Vehicle types" },
-      { "value": "1", "suffix": " call", "label": "To plan the whole trip" }
+      {
+        "value": "28",
+        "suffix": "+",
+        "label": "States we drive to"
+      },
+      {
+        "value": "24",
+        "suffix": "×7",
+        "label": "Booking & trip support"
+      },
+      {
+        "value": "3",
+        "suffix": "",
+        "label": "Vehicle types"
+      },
+      {
+        "value": "1",
+        "suffix": " call",
+        "label": "To plan the whole trip"
+      }
     ]
   },
   "contact": {
@@ -214,5 +331,27 @@
     "title": "Tell us where you're headed",
     "subtitle": "Share a few details and we'll reply on WhatsApp with a quote — usually within the hour.",
     "submitLabel": "Get my quote on WhatsApp"
+  },
+  "whatsappChat": {
+    "title": "VK Tours & Travels",
+    "status": "Typically replies within an hour",
+    "greeting": "Namaste! 🙏 Planning a trip? Tell us a little and we'll send a quote on WhatsApp.",
+    "question": "What kind of trip is it?",
+    "options": [
+      "Hill station holiday",
+      "Pilgrimage / Yatra",
+      "Wedding or event transport",
+      "Airport or outstation cab",
+      "Corporate / school trip",
+      "Something else"
+    ],
+    "followUp": "Great choice! When are you travelling, and how many people?"
+  },
+  "exitPopup": {
+    "enabled": true,
+    "eyebrow": "Before you go",
+    "title": "Get a free trip plan on WhatsApp",
+    "text": "Tell us where you're headed — we'll send a route, vehicle and price within the hour.",
+    "button": "Send me the plan"
   }
 }
