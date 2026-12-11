@@ -279,7 +279,7 @@ svg { flex: none; }
 /* stage with the bus */
 .hero__stage { position: relative; height: clamp(260px, 34vw, 440px); }
 .road {
-  position: absolute; left: -10%; right: -40vw; bottom: 14%;
+  position: absolute; z-index: 0; left: -10%; right: -40vw; bottom: 14%;
   height: 40px; border-radius: 6px;
   background: var(--road);
   transform: skewX(-12deg);
@@ -292,7 +292,7 @@ svg { flex: none; }
   animation: roadMove .9s linear infinite;
 }
 @keyframes roadMove { to { background-position: -56px 0; } }
-.route-pin { position: absolute; bottom: calc(14% + 30px); width: 22px; z-index: 2; animation: pinDrop .7s var(--ease) both; }
+.route-pin { position: absolute; bottom: calc(14% + 26px); width: 22px; z-index: 3; animation: pinDrop .7s var(--ease) both; }
 .route-pin svg path { fill: var(--orange); }
 .route-pin svg circle { fill: var(--surface); }
 .route-pin--a { left: 2%; animation-delay: 1.3s; }
@@ -301,7 +301,7 @@ svg { flex: none; }
 @keyframes pinDrop { from { opacity: 0; transform: translateY(-30px); } 60% { opacity: 1; transform: translateY(4px); } to { transform: none; } }
 
 .bus {
-  position: absolute; left: 6%; bottom: calc(14% + 8px);
+  position: absolute; z-index: 2; left: 7%; bottom: calc(14% + 22px);
   width: 86%; max-width: 600px;
   animation: busIn 1.6s cubic-bezier(.2,.75,.25,1) .25s both;
   will-change: transform;
