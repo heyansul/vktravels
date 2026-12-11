@@ -566,7 +566,7 @@
   }
 
   // active nav link
-  var sections = ['fleet', 'inside', 'packages', 'why', 'contact'];
+  var sections = ['fleet', 'inside', 'packages', 'why', 'faq', 'contact'];
 
   function observe() {
     if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(function (e) { e.classList.add('is-in'); }); return; }
@@ -602,10 +602,46 @@
     sections.forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
+  /* ---------------- FAQ + structured data for Google ---------------- */
+  function renderFaq() {
+    var F = C.faq || {}, items = F.items || [];
+    var box = $('#faqList'); if (!box) return;
+    box.innerHTML = items.map(function (q, i) {
+      return '<details class="qa"' + (i === 0 ? ' open' : '') + '><summary>' + esc(q.question) + '</summary><p>' + esc(q.answer) + '</p></details>';
+    }).join('');
+    $('#faq').hidden = !items.length;
+  }
+  function addSchema() {
+    var graph = [];
+    var F = (C.faq && C.faq.items) || [];
+    if (F.length) graph.push({
+      '@type': 'FAQPage', '@id': 'https://vktourstravel.com/#faq',
+      mainEntity: F.map(function (q) { return { '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } }; })
+    });
+    var P = C.packages || {}, list = [], pos = 1;
+    (P.seasons || []).forEach(function (s) {
+      (s.packages || []).forEach(function (p) {
+        var price = String(p.price || '').replace(/[^\d.]/g, '');
+        var img = safeUrl(p.image);
+        var trip = { '@type': 'TouristTrip', name: p.title, description: (p.duration ? p.duration + ' · ' : '') + (p.region || '') + (p.highlights && p.highlights.length ? ' — ' + p.highlights.join(', ') : ''),
+          touristType: s.name, provider: { '@id': 'https://vktourstravel.com/#business' } };
+        if (img) trip.image = /^https?:/.test(img) ? img : 'https://vktourstravel.com/' + img.replace(/^\.?\//, '');
+        if (price) trip.offers = { '@type': 'Offer', price: price, priceCurrency: 'INR', url: 'https://vktourstravel.com/#packages', availability: 'https://schema.org/InStock' };
+        list.push({ '@type': 'ListItem', position: pos++, item: trip });
+      });
+    });
+    if (list.length) graph.push({ '@type': 'ItemList', '@id': 'https://vktourstravel.com/#packages', name: 'Seasonal tour packages', itemListElement: list });
+    if (!graph.length) return;
+    var el = document.getElementById('vkSchema') || document.createElement('script');
+    el.type = 'application/ld+json'; el.id = 'vkSchema';
+    el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    document.head.appendChild(el);
+  }
+
   /* ---------------- boot ---------------- */
   function boot(data) {
     C = data || {};
-    bind(); renderHero(); renderFleet(); renderSeasons(); renderWhy(); setDoorLabel();
+    bind(); renderHero(); renderFleet(); renderSeasons(); renderWhy(); renderFaq(); addSchema(); setDoorLabel();
     $('#year').textContent = new Date().getFullYear();
     collectParallax(); heroH = $('.hero').offsetHeight || 1; onScroll(); observe();
   }

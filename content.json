@@ -50,8 +50,8 @@
   },
   "fleet": {
     "eyebrow": "Our fleet",
-    "title": "The right ride for every group",
-    "subtitle": "From a couple's weekend getaway to a 45-seat wedding party — pick the vehicle, we handle the road.",
+    "title": "Tempo Traveller, bus & cab on rent",
+    "subtitle": "From a couple's weekend getaway to a 45-seat wedding party — pick the vehicle, we handle the road. Pickup anywhere in Noida, Greater Noida, Delhi, Ghaziabad and Gurugram.",
     "items": [
       {
         "name": "Tempo Traveller",
@@ -104,7 +104,7 @@
   "packages": {
     "eyebrow": "Seasonal packages",
     "title": "Where to go, season by season",
-    "subtitle": "Hand-picked road trips for each season. Prices are per person, starting from, for a group of 12 in a Tempo Traveller — every trip can be customised.",
+    "subtitle": "Hand-picked road trip and pilgrimage tour packages from Delhi NCR for every season. Prices are per person, starting from, for a group of 12 in a Tempo Traveller — every trip can be customised.",
     "currency": "₹",
     "priceNote": "per person",
     "seasons": [
@@ -323,6 +323,36 @@
         "value": "1",
         "suffix": " call",
         "label": "To plan the whole trip"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "question": "Do you provide Tempo Traveller on rent in Noida and Delhi NCR?",
+        "answer": "Yes. We rent 12 to 26 seater Tempo Travellers with a driver, with pickup from Noida, Greater Noida, Delhi, Ghaziabad and Gurugram — for local use, weddings, outstation trips and tours."
+      },
+      {
+        "question": "Can I take the vehicle to other states?",
+        "answer": "Yes. Our vehicles have an All India Permit, so the same vehicle and driver can take you across state borders for the whole trip."
+      },
+      {
+        "question": "How is the fare calculated?",
+        "answer": "Trips are priced per kilometre or as a fixed package. Tolls, parking, state tax and the driver's allowance are explained upfront before you book, so there are no surprises."
+      },
+      {
+        "question": "Which vehicles are available?",
+        "answer": "Tempo Travellers (12–26 seats), AC buses (35–49 seats) and cabs — sedans and SUVs for 4–7 people. Tell us your group size and we'll suggest the right one."
+      },
+      {
+        "question": "Do you run Kedarnath, Char Dham and other pilgrimage trips?",
+        "answer": "Yes. We run pilgrimage trips to Kedarnath, Badrinath, Haridwar, Rishikesh, Varanasi, Ayodhya, Amritsar and more, as well as hill station and holiday tours."
+      },
+      {
+        "question": "How do I book?",
+        "answer": "Send your pickup city, destination, date and number of travellers on WhatsApp or call +91 83779 91165. We reply with the vehicle, route and price, usually within the hour."
       }
     ]
   },

@@ -193,6 +193,7 @@
     ['video', 'Inside the ride (video)', 'The bus-door section. Upload an MP4 or paste a YouTube link.'],
     ['packages', 'Seasonal packages', 'Seasons and their packages, prices and photos. The current season is picked automatically.'],
     ['why', 'Why VK', 'Reasons to book and the numbers strip.'],
+    ['faq', 'FAQ', 'Questions and answers shown on the site. Google also reads these, so write them the way customers search.'],
     ['contact', 'Enquiry form', 'Heading and button text above the enquiry form.'],
     ['whatsappChat', 'WhatsApp chat popup', 'The questions shown when someone taps a WhatsApp button, before WhatsApp opens.'],
     ['exitPopup', 'Exit popup', 'The form shown once when a visitor is about to leave the site.']
@@ -209,7 +210,7 @@
     packages: 'Packages', region: 'Region / route', duration: 'Duration', price: 'Price (starting from)', highlights: 'Highlights',
     stats: 'Numbers strip', value: 'Number', suffix: 'After the number', label: 'Label', submitLabel: 'Button text',
     fromCity: 'Starting city (shown on package tickets)', popularRoutes: 'Popular routes strip', loop: 'Play the video on loop', autoOpen: 'Open the door automatically when scrolled into view',
-    greeting: 'Greeting message', question: 'Question', options: 'Answer buttons', followUp: 'Follow-up message', status: 'Status line', enabled: 'Show this popup', button: 'Button text'
+    greeting: 'Greeting message', question: 'Question', answer: 'Answer', question: 'Question', options: 'Answer buttons', followUp: 'Follow-up message', status: 'Status line', enabled: 'Show this popup', button: 'Button text'
   };
   var HINTS = {
     whatsappNumber: 'Digits only with country code, e.g. 918377991165. Enquiries open WhatsApp to this number.',
@@ -223,7 +224,7 @@
     options: 'Visitors tap one of these; it goes into their WhatsApp message.',
     enabled: 'Shown once per visit, never after the visitor has already sent an enquiry.'
   };
-  var LONG = /^(subtitle|description|text|address)$/;
+  var LONG = /^(subtitle|description|text|address|answer)$/;
   var IMG = /^(image|poster)$/;
 
   function toast(msg, kind) {

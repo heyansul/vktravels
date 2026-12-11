@@ -1037,6 +1037,27 @@ a.info:hover { transform: translateX(4px); border-color: var(--line-strong); }
   .fx { display: none; }
 }
 
+/* ---------- FAQ ---------- */
+.faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.faq .section__head--left { position: sticky; top: calc(var(--nav-h) + 24px); }
+.link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.faq__list { display: grid; gap: 12px; }
+.qa { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; transition: box-shadow .3s, border-color .3s; }
+.qa[open] { box-shadow: var(--shadow); border-color: var(--line-strong); }
+.qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-weight: 600; font-size: 17px; line-height: 1.35; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B7FC4' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 14px no-repeat; transition: transform .3s var(--ease); }
+.qa[open] summary::after { transform: rotate(45deg); }
+.qa p { margin: 0; padding: 0 20px 20px; color: var(--muted); font-size: 16px; }
+@media (max-width: 920px) {
+  .faq { grid-template-columns: 1fr; }
+  .faq .section__head--left { position: static; }
+}
+@media (max-width: 600px) {
+  .qa summary { padding: 15px 16px; font-size: 16px; }
+  .qa p { padding: 0 16px 16px; font-size: 15px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal, .reveal-load, .line__in, .pkg { opacity: 1 !important; transform: none !important; }
